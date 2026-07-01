@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="pt-BR" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Avaliar Serviço - Pjotão</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Work+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#1A1A1A",
+                        "inverse-primary": "#fabd00",
+                        "on-surface": "#1a1c1c",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f3f3f3",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#FFC107",
+                        "on-primary-container": "#1A1A1A",
+                        "inverse-surface": "#2f3131",
+                        "on-primary-fixed-variant": "#5b4300",
+                        "tertiary-fixed": "#e4e2e1",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "on-tertiary-container": "#555555",
+                        "primary": "#FFC107",
+                        "on-background": "#1a1c1c",
+                        "tertiary-fixed-dim": "#c8c6c6",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#4f4632",
+                        "surface-container": "#eeeeee",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#ffdf9e",
+                        "tertiary": "#5f5e5e",
+                        "outline": "#827660",
+                        "on-secondary-fixed-variant": "#474746",
+                        "tertiary-container": "#cccaca",
+                        "surface-tint": "#FFC107",
+                        "outline-variant": "#d4c5ab",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "surface-variant": "#e2e2e2",
+                        "on-primary-fixed": "#261a00",
+                        "secondary-fixed": "#e5e2e1",
+                        "surface": "#f9f9f9",
+                        "primary-fixed-dim": "#fabd00",
+                        "background": "#f9f9f9",
+                        "surface-dim": "#dadada",
+                        "surface-container-highest": "#e2e2e2",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e8e8e8",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f1f1f1",
+                        "secondary-container": "#e2dfde",
+                        "surface-bright": "#f9f9f9",
+                        "secondary": "#5f5e5e",
+                        "on-secondary-container": "#636262"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "margin-desktop": "32px",
+                        "lg": "24px",
+                        "sm": "12px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Work Sans"],
+                        "body-md": ["Work Sans"],
+                        "label-lg": ["Work Sans"],
+                        "label-sm": ["Work Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "title-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500" }],
+                        "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["26px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .star-active { color: #ffc107; font-variation-settings: 'FILL' 1; }
+        .tag-active { background-color: #ffc107; color: #6d5100; border-color: transparent; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased h-[100dvh] w-full max-w-md mx-auto shadow-2xl overflow-hidden flex flex-col relative">
+{% include 'components/sidebar.html' %}
+<!-- Header (Transactional Flow: Nav Shell Suppressed) -->
+<header class="flex items-center px-margin-mobile md:px-margin-desktop h-16 w-full sticky top-0 bg-surface/90 backdrop-blur-md z-40">
+<button aria-label="Voltar" class="p-2 -ml-2 rounded-full hover:bg-surface-container-low text-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-primary" onclick="history.back()"
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface ml-4 flex-1">Avaliar Serviço</h1>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-margin-mobile md:px-margin-desktop py-lg w-full max-w-3xl mx-auto flex flex-col gap-xl pb-32 md:pb-xl overflow-y-auto hide-scrollbar">
+<!-- Professional Identity Card -->
+<section class="bg-surface-container-lowest rounded-2xl shadow-sm p-md flex items-center gap-md border border-outline-variant/30 relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-r from-primary-container/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<img class="w-16 h-16 rounded-full object-cover border-2 border-primary-container z-10 shadow-sm" data-alt="A professional headshot of a middle-aged electrician named Roberto Silva. He is wearing a clean, dark uniform shirt. The background is slightly blurred showing a brightly lit, modern home interior. The lighting is warm and natural, highlighting a friendly and reliable expression. The overall style is modern corporate photography, clean and trustworthy." src="/static/img/roberto.png">
+<div class="z-10">
+<h2 class="font-title-lg text-title-lg text-on-surface">Roberto Silva</h2>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1" style="color: rgb(0, 0, 0);">
+<span class="w-2 h-2 rounded-full bg-green-500 inline-block"></span> Eletricista
+                </p>
+</div>
+</section>
+<!-- Rating Section -->
+<section class="flex flex-col items-center gap-lg mt-md">
+<h3 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-center text-on-surface">Como foi sua experiência?</h3>
+<div aria-label="Nota de avaliação" class="flex gap-2 text-surface-variant" id="star-rating" role="radiogroup">
+<!-- Stars rendered via JS for interaction -->
+<button class="star-btn p-1 transition-transform hover:scale-110 focus:outline-none" data-value="1" type="button"><span class="material-symbols-outlined text-[40px] md:text-[48px]">star</span></button>
+<button class="star-btn p-1 transition-transform hover:scale-110 focus:outline-none" data-value="2" type="button"><span class="material-symbols-outlined text-[40px] md:text-[48px]">star</span></button>
+<button class="star-btn p-1 transition-transform hover:scale-110 focus:outline-none" data-value="3" type="button"><span class="material-symbols-outlined text-[40px] md:text-[48px]">star</span></button>
+<button class="star-btn p-1 transition-transform hover:scale-110 focus:outline-none" data-value="4" type="button"><span class="material-symbols-outlined text-[40px] md:text-[48px]">star</span></button>
+<button class="star-btn p-1 transition-transform hover:scale-110 focus:outline-none" data-value="5" type="button"><span class="material-symbols-outlined text-[40px] md:text-[48px]">star</span></button>
+</div>
+</section>
+<!-- Quick Tags Section -->
+<section class="opacity-50 transition-opacity duration-300 pointer-events-none" id="feedback-details">
+<h4 class="font-label-lg text-label-lg text-on-surface-variant mb-sm" style="color: rgb(0, 0, 0);">O que se destacou?</h4>
+<div class="flex flex-wrap gap-sm">
+<button class="tag-btn bg-surface-container border border-outline-variant text-on-surface px-md py-2 rounded-full font-label-lg text-label-lg hover:bg-surface-container-high transition-all active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary text-on-background" type="button" style="background-color: #ffc107; color: #000000; border-color: transparent;">Pontual</button>
+<button class="tag-btn bg-surface-container border border-outline-variant text-on-surface px-md py-2 rounded-full font-label-lg text-label-lg hover:bg-surface-container-high transition-all active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary text-on-background" type="button" style="color: rgb(0, 0, 0);">Profissional</button>
+<button class="tag-btn bg-surface-container border border-outline-variant text-on-surface px-md py-2 rounded-full font-label-lg text-label-lg hover:bg-surface-container-high transition-all active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary text-on-background" type="button" style="color: rgb(0, 0, 0);">Limpou tudo</button>
+<button class="tag-btn bg-surface-container border border-outline-variant text-on-surface px-md py-2 rounded-full font-label-lg text-label-lg hover:bg-surface-container-high transition-all active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary text-on-background" type="button" style="color: rgb(0, 0, 0);">Preço justo</button>
+</div>
+<!-- Text Feedback -->
+<div class="mt-lg flex flex-col gap-xs">
+<label class="font-label-lg text-label-lg text-on-surface" for="review-text" style="color: rgb(0, 0, 0);">Deixe um comentário (opcional)</label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl p-md focus:border-primary focus:ring-1 focus:ring-primary outline-none resize-none font-body-lg text-body-lg text-on-surface shadow-sm transition-shadow placeholder:text-on-surface-variant/50 placeholder:text-on-surface" id="review-text" placeholder="Conte-nos mais sobre o serviço..." rows="4"></textarea>
+</div>
+</section>
+<!-- Spacer for mobile fixed bottom -->
+</main>
+<!-- Action Buttons -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const stars = document.querySelectorAll('.star-btn');
+            const feedbackSection = document.getElementById('feedback-details');
+            const tags = document.querySelectorAll('.tag-btn');
+            let currentRating = 0;
+
+            // Star Rating Logic
+            stars.forEach((star, index) => {
+                star.addEventListener('click', () => {
+                    currentRating = index + 1;
+                    updateStars(currentRating);
+
+                    // Reveal feedback section once a rating is selected
+                    feedbackSection.classList.remove('opacity-50', 'pointer-events-none');
+                });
+            });
+
+            function updateStars(rating) {
+                stars.forEach((s, i) => {
+                    const icon = s.querySelector('span');
+                    if (i < rating) {
+                        icon.classList.add('star-active');
+                        icon.classList.remove('text-surface-variant');
+                        icon.setAttribute('data-weight', 'fill');
+                    } else {
+                        icon.classList.remove('star-active');
+                        icon.classList.add('text-surface-variant');
+                        icon.removeAttribute('data-weight');
+                    }
+                });
+            }
+
+            // Tags Toggle Logic
+            tags.forEach(tag => {
+                tag.addEventListener('click', () => {
+                    tag.classList.toggle('tag-active');
+                    if(tag.classList.contains('tag-active')) {
+                        tag.classList.remove('bg-surface-container', 'border-outline-variant');
+                    } else {
+                        tag.classList.add('bg-surface-container', 'border-outline-variant');
+                    }
+                });
+            });
+        });
+    </script>
+
+
+
+
+<script src="/static/js/app.js"></script>
+</body></html>

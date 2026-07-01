@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="pt-BR" class="light">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>Pjotão - Perfil do Prestador</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Work+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                "colors": {
+                    "primary": "#FFC107",
+                    "primary-container": "#FFC107",
+                    "surface": "#f9f9f9",
+                    "on-surface": "#1a1c1c",
+                    "surface-variant": "#e2e2e2",
+                    "on-surface-variant": "#4f4632",
+                    "surface-container-low": "#f3f3f3",
+                    "surface-container-high": "#e8e8e8",
+                    "background": "#f9f9f9",
+                    "on-background": "#1a1c1c",
+                }
+            }
+        }
+    }
+</script>
+<style type="text/tailwindcss">
+    @layer utilities {
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    }
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .filled-icon {
+        font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+</style>
+</head>
+<body class="bg-background text-on-background font-sans antialiased h-[100dvh] w-full max-w-md mx-auto shadow-2xl overflow-hidden flex flex-col relative">
+
+{% include 'components/sidebar.html' %}
+
+<!-- Entire Page Scrollable Area -->
+<main class="flex-1 overflow-y-auto overscroll-y-contain hide-scrollbar bg-surface relative z-0">
+        <div class="min-h-[101vh] pb-40 flex flex-col">
+        
+        <!-- Simple Header -->
+        <header class="h-32 bg-cover bg-center relative w-full rounded-b-3xl shrink-0" style="background-image: url('/static/img/fundo.png');">
+            <button aria-label="Voltar" class="absolute top-6 left-4 p-2 bg-white/70 backdrop-blur-sm rounded-full shadow-sm hover:bg-white transition-colors z-10 active:scale-95" onclick="history.back()">
+                <span class="material-symbols-outlined text-black">arrow_back</span>
+            </button>
+        </header>
+
+        <!-- Profile Content -->
+        <div class="px-4 flex flex-col items-center relative z-10 -mt-16">
+            
+            <!-- Circular Avatar Overlap -->
+            <div class="w-32 h-32 rounded-full mx-auto border-4 border-white shadow-lg bg-white overflow-hidden shrink-0">
+                <img id="perfil-img" alt="Foto do Profissional" class="w-full h-full object-cover" src="/static/img/roberto.png">
+            </div>
+
+            <h1 id="perfil-nome" class="text-2xl font-bold text-on-surface mt-3 mb-1 text-center">Carregando...</h1>
+            
+            <div class="flex items-center gap-1 text-on-surface-variant mb-4">
+                <span class="text-[16px]">⭐</span>
+                <span id="perfil-rating" class="font-bold text-on-surface">--</span>
+                <span id="perfil-rating-num" class="text-sm ml-1 text-on-surface-variant">(-- avaliações)</span>
+            </div>
+
+
+            <section class="w-full py-4 border-t border-surface-variant/50">
+                <h2 class="text-lg font-bold text-on-surface mb-2">Sobre o Profissional</h2>
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-outline-variant/30">
+                    <p id="perfil-sobre" class="text-sm leading-relaxed text-on-surface-variant">Carregando descrição do profissional...</p>
+                </div>
+                <div id="perfil-tags" class="flex flex-wrap gap-2 mt-3">
+                    <!-- Injetado via JS -->
+                </div>
+            </section>
+            
+            <section class="w-full py-4 border-t border-surface-variant/50">
+                <h2 class="text-lg font-bold text-on-surface mb-2">Serviços e Valores</h2>
+                <div id="perfil-servicos" class="flex flex-col gap-3">
+                    <!-- Injetado via JS -->
+                </div>
+            </section>
+
+            <section class="w-full py-4">
+                <h2 class="text-lg font-bold text-on-surface mb-2">Portfólio</h2>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="rounded-xl overflow-hidden aspect-square bg-surface-container-low relative cursor-pointer">
+                        <img class="w-full h-full object-cover" src="/static/img/fundo.png">
+                    </div>
+                    <div class="rounded-xl overflow-hidden aspect-square bg-surface-container-low relative cursor-pointer">
+                        <img class="w-full h-full object-cover" src="/static/img/fundo.png">
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+
+<!-- Floating Action Pill -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 bg-white/90 backdrop-blur-md p-2 rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-white">
+    <button id="btn-agendar-bottom" class="bg-primary text-on-primary px-6 py-3 rounded-full flex items-center gap-2 font-bold uppercase text-[13px] tracking-wide shadow-sm hover:brightness-95 active:scale-95 transition-all whitespace-nowrap">
+        <span class="material-symbols-outlined filled-icon text-[20px]">calendar_month</span>
+        Agendar
+    </button>
+    <button id="btn-contatar-bottom" class="bg-surface-variant text-on-surface w-12 h-12 rounded-full flex items-center justify-center shadow-sm hover:bg-surface-container-high active:scale-95 transition-all shrink-0">
+        <span class="material-symbols-outlined text-[20px]">chat</span>
+    </button>
+</div>
+
+{% include 'components/bottom_nav.html' %}
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>

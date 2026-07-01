@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+    <title>Pjotão - Login</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#FFC107",
+                      "on-primary-container": "#1A1A1A",
+                      "primary": "#FFC107",
+                      "on-primary": "#1A1A1A",
+                      "background": "#f9f9f9",
+                      "on-background": "#1a1c1c",
+                      "surface": "#f9f9f9",
+                      "on-surface": "#1a1c1c",
+                      "surface-variant": "#e2e2e2",
+                      "on-surface-variant": "#4f4632",
+                      "outline": "#827660",
+                      "outline-variant": "#d4c5ab",
+              },
+              "fontFamily": {
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "body-md": ["Work Sans"],
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased h-[100dvh] w-full max-w-md mx-auto shadow-2xl overflow-hidden flex flex-col relative">
+{% include 'components/sidebar.html' %}
+
+<header class="flex justify-between items-center px-4 h-16 w-full z-40 shrink-0 bg-surface shadow-sm">
+    <button class="text-on-surface hover:bg-surface-variant p-2 rounded-full active:scale-95 transition-transform" id="btn-back" onclick="history.back()"
+    </button>
+    <span class="font-headline-md font-bold">Login</span>
+    <div class="w-10"></div>
+</header>
+
+<main class="flex-1 overflow-y-auto px-6 pt-10 pb-24 flex flex-col items-center">
+    <img alt="Pjotão Logo" class="h-16 object-contain mb-8" src="/static/img/logo.png">
+    <h2 class="font-headline-md text-2xl font-bold mb-2">Bem-vindo de volta!</h2>
+    <p class="text-on-surface-variant mb-8 text-center">Faça login para continuar encontrando os melhores profissionais.</p>
+    
+    <form id="form-login" class="w-full flex flex-col gap-4">
+        <div>
+            <label class="block text-sm font-semibold mb-1" for="email">E-mail</label>
+            <input class="w-full p-3 rounded-xl border border-outline-variant bg-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="email" type="email" placeholder="Ex: camila@pjotao.com" required>
+        </div>
+        <div>
+            <label class="block text-sm font-semibold mb-1" for="senha">Senha</label>
+            <input class="w-full p-3 rounded-xl border border-outline-variant bg-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="senha" type="password" placeholder="Sua senha" required>
+        </div>
+        <button class="w-full mt-4 bg-primary text-on-primary font-bold py-4 rounded-xl active:scale-95 transition-transform" type="submit">ENTRAR</button>
+    </form>
+    
+    <p id="error-msg" class="text-red-500 mt-4 hidden text-sm font-semibold"></p>
+
+    <div class="mt-8">
+        <span class="text-on-surface-variant">Ainda não tem conta?</span>
+        <a href="/cadastro" class="text-primary font-bold ml-1 hover:underline">Cadastre-se</a>
+    </div>
+</main>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>

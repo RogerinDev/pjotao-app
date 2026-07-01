@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+    <title>Pjotão - Meu Perfil</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#FFC107",
+                      "on-primary-container": "#1A1A1A",
+                      "primary": "#FFC107",
+                      "on-primary": "#1A1A1A",
+                      "background": "#f9f9f9",
+                      "on-background": "#1a1c1c",
+                      "surface": "#f9f9f9",
+                      "on-surface": "#1a1c1c",
+                      "surface-variant": "#e2e2e2",
+                      "on-surface-variant": "#4f4632",
+                      "outline": "#827660",
+                      "outline-variant": "#d4c5ab",
+                      "error": "#ba1a1a",
+                      "error-container": "#ffdad6",
+                      "on-error-container": "#410002"
+              },
+              "fontFamily": {
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "body-md": ["Work Sans"],
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased h-[100dvh] w-full max-w-md mx-auto shadow-2xl overflow-hidden flex flex-col relative">
+
+{% include 'components/sidebar.html' %}
+
+<header class="flex justify-between items-center px-4 h-16 w-full z-40 shrink-0 bg-surface shadow-sm">
+    <button onclick="history.back()" class="text-on-surface hover:bg-surface-variant p-2 rounded-full active:scale-95 transition-transform duration-200" aria-label="Voltar">
+        <span class="material-symbols-outlined">arrow_back</span>
+    </button>
+    <span class="font-headline-md font-bold text-lg">Meu Perfil</span>
+    <div class="w-10"></div>
+</header>
+
+<main class="flex-1 overflow-y-auto px-6 py-8 flex flex-col items-center">
+    
+    <div class="relative mb-6">
+        <div id="perfil-avatar" class="w-28 h-28 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-4xl shadow-md border-4 border-surface">
+            C
+        </div>
+    </div>
+    
+    <h2 id="perfil-nome" class="font-headline-md text-2xl font-bold mb-1">Carregando...</h2>
+    <p id="perfil-email" class="text-on-surface-variant mb-8">...</p>
+    
+    <div class="w-full bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-surface-variant mb-6">
+        <ul class="flex flex-col gap-2">
+            <li>
+                <button onclick="navigateTo('/meus_agendamentos')" class="w-full text-left p-3 hover:bg-surface-variant rounded-xl font-semibold flex items-center justify-between active:scale-95 transition-all duration-200">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary">calendar_month</span> 
+                        Meus Agendamentos
+                    </div>
+                    <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                </button>
+            </li>
+            <li>
+                <button class="w-full text-left p-3 hover:bg-surface-variant rounded-xl font-semibold flex items-center justify-between active:scale-95 transition-all duration-200">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary">settings</span> 
+                        Configurações da Conta
+                    </div>
+                    <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                </button>
+            </li>
+        </ul>
+    </div>
+
+    <!-- BOTÃO GRANDE DE LOGOUT -->
+    <button id="btn-logout-perfil" class="w-full mt-auto bg-error-container text-error font-bold py-4 rounded-xl shadow-sm active:scale-95 transition-all duration-200 flex items-center justify-center gap-2 border border-error/20">
+        <span class="material-symbols-outlined">logout</span>
+        SAIR DA CONTA
+    </button>
+    
+</main>
+
+{% include 'components/bottom_nav.html' %}
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>

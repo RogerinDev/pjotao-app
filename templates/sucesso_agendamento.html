@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="pt-BR" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Agendamento Realizado - Pjotão</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary": "#ffffff",
+                      "on-primary": "#1A1A1A",
+                      "surface-dim": "#dadada",
+                      "surface": "#f9f9f9",
+                      "on-secondary-fixed": "#1b1c1c",
+                      "on-secondary": "#ffffff",
+                      "surface-variant": "#e2e2e2",
+                      "secondary-fixed-dim": "#c8c6c5",
+                      "surface-container-low": "#f3f3f3",
+                      "inverse-on-surface": "#f1f1f1",
+                      "on-primary-fixed-variant": "#5b4300",
+                      "error": "#ba1a1a",
+                      "tertiary-container": "#cccaca",
+                      "surface-tint": "#FFC107",
+                      "secondary-container": "#e2dfde",
+                      "surface-bright": "#f9f9f9",
+                      "tertiary-fixed-dim": "#c8c6c6",
+                      "on-primary-container": "#1A1A1A",
+                      "outline": "#827660",
+                      "on-error": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed": "#261a00",
+                      "secondary": "#5f5e5e",
+                      "primary-fixed-dim": "#fabd00",
+                      "surface-container-high": "#e8e8e8",
+                      "inverse-surface": "#2f3131",
+                      "on-error-container": "#93000a",
+                      "tertiary-fixed": "#e4e2e1",
+                      "on-surface-variant": "#4f4632",
+                      "on-tertiary-fixed-variant": "#474747",
+                      "on-tertiary-container": "#555555",
+                      "primary-fixed": "#ffdf9e",
+                      "outline-variant": "#d4c5ab",
+                      "primary": "#FFC107",
+                      "error-container": "#ffdad6",
+                      "on-background": "#1a1c1c",
+                      "on-surface": "#1a1c1c",
+                      "on-tertiary-fixed": "#1b1c1c",
+                      "surface-container": "#eeeeee",
+                      "secondary-fixed": "#e5e2e1",
+                      "background": "#f9f9f9",
+                      "tertiary": "#5f5e5e",
+                      "surface-container-highest": "#e2e2e2",
+                      "on-secondary-container": "#636262",
+                      "primary-container": "#FFC107",
+                      "on-secondary-fixed-variant": "#474746",
+                      "inverse-primary": "#fabd00"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "32px",
+                      "base": "8px",
+                      "md": "16px",
+                      "sm": "12px",
+                      "margin-mobile": "16px",
+                      "lg": "24px",
+                      "xl": "32px",
+                      "gutter": "16px",
+                      "xs": "4px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "title-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-lg-mobile": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "label-sm": [
+                              "Work Sans"
+                      ],
+                      "body-lg": [
+                              "Work Sans"
+                      ],
+                      "body-md": [
+                              "Work Sans"
+                      ],
+                      "label-lg": [
+                              "Work Sans"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "title-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "26px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "11px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.5px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-lg": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.1px",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased h-[100dvh] w-full max-w-md mx-auto shadow-2xl overflow-hidden flex flex-col relative">
+{% include 'components/sidebar.html' %}
+<!-- TopAppBar -->
+<header class="bg-surface text-primary font-headline-md text-headline-md docked full-width top-0 bg-surface flex items-center justify-between px-margin-mobile w-full h-16 shadow-none">
+<button class="hover:bg-surface-container-high scale-95 duration-150 p-2 rounded-full text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="flex items-center gap-sm">
+    <div class="w-12 h-12 flex-shrink-0"><img src="/static/img/logo.png" alt="Pjotão Logo" class="w-full h-full object-cover"></div>
+    <div class="font-headline-lg-mobile text-headline-lg-mobile font-bold md:text-headline-md flex">
+        <span style="color: #ffc107;" class="">Pj</span><span style="color: #000000;" class="">otão</span>
+    </div>
+</div>
+<button class="hover:bg-surface-container-high scale-95 duration-150 p-2 rounded-full text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col items-center justify-center px-margin-mobile py-xl max-w-[1200px] mx-auto w-full md:px-margin-desktop mt-16 mb-20 md:mb-0">
+<!-- Success State Container -->
+<div class="max-w-md w-full flex flex-col items-center text-center">
+<!-- Icon -->
+<div class="mb-lg animate-bounce">
+<span class="material-symbols-outlined text-[80px] text-primary-container" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<!-- Headlines -->
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg font-bold text-on-surface mb-sm">
+                Agendamento Realizado!
+            </h1>
+<p class="font-body-lg text-body-lg text-secondary mb-xl">
+                Seu serviço com Roberto foi agendado com sucesso para o dia 10 de Outubro às 11:00.
+            </p>
+<!-- Appointment Summary Card -->
+<div class="bg-surface-container-lowest rounded-[16px] shadow-sm p-md w-full mb-xl border border-surface-variant text-left">
+<h2 class="font-title-lg text-title-lg text-on-surface mb-md">Detalhes do Serviço</h2>
+<div class="flex items-center mb-md border-b border-surface-variant pb-md">
+<div class="w-12 h-12 rounded-full overflow-hidden mr-sm flex-shrink-0 bg-surface-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a smiling electrician named Roberto, wearing a clean, modern gray work uniform. He is standing against a bright, softly lit white background that fits the Light Mode aesthetic of the Pjotão app. The lighting is high-key and professional, highlighting a dependable and energetic personality." src="/static/img/roberto.png">
+</div>
+<div>
+<div class="font-title-lg text-title-lg text-on-surface">Roberto</div>
+<div class="font-body-md text-body-md text-secondary">Eletricista</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<div>
+<div class="font-label-sm text-label-sm text-secondary uppercase tracking-wider mb-xs">Data</div>
+<div class="font-body-lg text-body-lg text-on-surface flex items-center">
+<span class="material-symbols-outlined mr-xs text-primary text-[18px]">calendar_today</span>
+                            10 de Out.
+                        </div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-secondary uppercase tracking-wider mb-xs">Horário</div>
+<div class="font-body-lg text-body-lg text-on-surface flex items-center">
+<span class="material-symbols-outlined mr-xs text-primary text-[18px]">schedule</span>
+                            11:00
+                        </div>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-sm w-full">
+<button class="w-full bg-primary-container text-on-primary-container font-label-lg text-label-lg font-bold py-sm px-lg rounded-[8px] hover:bg-inverse-primary transition-colors duration-200 flex items-center justify-center">
+                    Ver Meus Agendamentos
+                </button>
+<button class="w-full bg-transparent border border-outline text-on-surface font-label-lg text-label-lg font-bold py-sm px-lg rounded-[8px] hover:bg-surface-variant transition-colors duration-200 flex items-center justify-center">
+                    Voltar para o Início
+                </button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface-container text-primary font-label-sm text-label-sm docked full-width bottom-0 rounded-t-xl shadow-lg bg-surface-container shadow-md fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2"><!-- Menu (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant active:scale-90 transition-transform p-2 rounded-lg" href="#">
+    <span class="material-symbols-outlined mb-1">menu</span>
+    <span class="">Menu</span>
+</a>
+<!-- Início (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 hover:bg-surface-variant active:scale-90 transition-transform" href="#">
+    <span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">home</span>
+    <span class="font-bold">Início</span>
+</a>
+<!-- Perfil (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant active:scale-90 transition-transform p-2 rounded-lg" href="#">
+    <span class="material-symbols-outlined mb-1">person</span>
+    <span class="">Perfil</span>
+</a></nav>
+
+
+
+
+<script src="/static/js/app.js"></script>
+</body></html>

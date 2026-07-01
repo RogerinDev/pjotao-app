@@ -1,0 +1,344 @@
+<!DOCTYPE html><html class="light" lang="pt-BR" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Meus Agendamentos - Pjotão</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Google Fonts: Plus Jakarta Sans & Work Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Work+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config injected from prompt -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#cccaca",
+                    "surface-tint": "#FFC107",
+                    "tertiary-fixed": "#e4e2e1",
+                    "surface": "#f9f9f9",
+                    "on-secondary-fixed": "#1b1c1c",
+                    "on-background": "#1a1c1c",
+                    "secondary": "#5f5e5e",
+                    "on-surface-variant": "#4f4632",
+                    "background": "#f9f9f9",
+                    "surface-container-low": "#f3f3f3",
+                    "tertiary-fixed-dim": "#c8c6c6",
+                    "primary": "#FFC107",
+                    "on-tertiary-container": "#555555",
+                    "primary-fixed-dim": "#fabd00",
+                    "on-secondary-fixed-variant": "#474746",
+                    "surface-container-high": "#e8e8e8",
+                    "on-secondary": "#ffffff",
+                    "inverse-primary": "#fabd00",
+                    "primary-container": "#FFC107",
+                    "on-primary-fixed": "#261a00",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "inverse-on-surface": "#f1f1f1",
+                    "surface-variant": "#e2e2e2",
+                    "on-primary-fixed-variant": "#5b4300",
+                    "tertiary": "#5f5e5e",
+                    "on-tertiary-fixed-variant": "#474747",
+                    "error": "#ba1a1a",
+                    "on-surface": "#1a1c1c",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#636262",
+                    "on-primary": "#1A1A1A",
+                    "outline-variant": "#d4c5ab",
+                    "surface-dim": "#dadada",
+                    "secondary-fixed": "#e5e2e1",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#e2dfde",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed": "#1b1c1c",
+                    "surface-container": "#eeeeee",
+                    "on-primary-container": "#1A1A1A",
+                    "surface-bright": "#f9f9f9",
+                    "primary-fixed": "#ffdf9e",
+                    "inverse-surface": "#2f3131",
+                    "outline": "#827660",
+                    "surface-container-highest": "#e2e2e2",
+                    "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "12px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "32px",
+                    "xs": "4px",
+                    "gutter": "16px",
+                    "base": "8px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "label-sm": [
+                            "Work Sans"
+                    ],
+                    "body-md": [
+                            "Work Sans"
+                    ],
+                    "title-lg": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "body-lg": [
+                            "Work Sans"
+                    ],
+                    "label-lg": [
+                            "Work Sans"
+                    ],
+                    "headline-md": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "headline-lg-mobile": [
+                            "Plus Jakarta Sans"
+                    ]
+            },
+            "fontSize": {
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-sm": [
+                            "11px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.5px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "body-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "title-lg": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-lg": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-lg": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.1px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "26px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "700"
+                            }
+                    ]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .safe-area-pt { padding-top: env(safe-area-inset-top); }
+        .safe-area-pb { padding-bottom: env(safe-area-inset-bottom); }
+
+        /* Ambient Shadow for cards */
+        .ambient-shadow-lvl1 {
+            box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased h-[100dvh] w-full max-w-md mx-auto shadow-2xl overflow-hidden flex flex-col relative">
+{% include 'components/sidebar.html' %}
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-margin-mobile h-16 w-full z-40 bg-surface shadow-sm safe-area-pt docked full-width top-0">
+<button onclick="history.back()" aria-label="Fechar" class="material-symbols-outlined hover:bg-surface-container-low transition-colors rounded-full p-2 active:scale-95 transition-transform" data-stitch-orig-opacity="0" style="color: rgb(0, 0, 0);">close</button><div class="h-10 flex items-center ml-2"><img src="/static/img/logo.png" alt="Pjotão Logo" class="h-10 w-auto object-contain"></div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">Meus Agendamentos</h1>
+
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-md mx-auto overflow-y-auto overscroll-y-contain hide-scrollbar relative z-0 bg-surface">
+    <div class="min-h-[101vh] pb-24 px-margin-mobile mt-md">
+<!-- Tabs -->
+<div class="flex bg-surface-container-low rounded-lg p-1 mb-lg">
+<button class="flex-1 py-2 text-center font-label-lg text-label-lg rounded-md bg-surface text-on-surface shadow-sm font-bold transition-all" id="tab-proximos" onclick="switchTab('proximos')">
+                Próximos
+            </button>
+<button class="flex-1 py-2 text-center font-label-lg text-label-lg rounded-md text-on-surface-variant hover:bg-surface-variant transition-all" id="tab-historico" onclick="switchTab('historico')">
+                Histórico
+            </button>
+</div>
+<!-- Tab Content: Próximos -->
+<div class="space-y-md" id="content-proximos">
+<!-- Agendamento Card 1: Roberto (Electrician) -->
+<div class="bg-surface-container-lowest rounded-[16px] ambient-shadow-lvl1 overflow-hidden flex flex-col">
+<div class="p-md flex items-start gap-sm relative">
+<img alt="Foto do prestador Roberto" class="w-16 h-16 rounded-[16px] object-cover" data-alt="A portrait photo of Roberto, a professional electrician in his mid-40s with a friendly smile, wearing a neat navy blue work shirt with a small company logo. He is standing in a brightly lit modern kitchen setting. The image should have a professional, approachable, and dependable aesthetic, matching a modern service app's high-quality profile picture standard with a shallow depth of field." src="/static/img/roberto.png">
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Roberto Silva</h3>
+<span class="inline-block bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm px-2 py-1 rounded-full mt-xs">Eletricista</span>
+</div>
+<!-- Status Indicator -->
+<div class="flex items-center gap-1 text-primary">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span class="font-label-sm text-label-sm">Confirmado</span>
+</div>
+</div>
+<div class="flex items-center gap-md mt-sm text-secondary">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span class="font-body-md text-body-md">24 Out</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="font-body-md text-body-md">14:00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card Actions -->
+<div class="bg-surface-container-low px-md py-sm flex gap-sm border-t border-surface-variant">
+<button class="flex-1 border border-outline font-label-lg text-label-lg text-on-surface py-2 rounded-lg hover:bg-surface-variant transition-colors font-bold">
+                        Chat
+                    </button>
+<button class="flex-1 bg-primary-container text-on-primary-container font-label-lg text-label-lg py-2 rounded-md hover:bg-primary-fixed-dim transition-colors font-bold">Detalhes</button>
+</div>
+</div>
+<!-- Agendamento Card 2: Plumber -->
+<div class="bg-surface-container-lowest rounded-[16px] ambient-shadow-lvl1 overflow-hidden flex flex-col">
+<div class="p-md flex items-start gap-sm relative">
+<img alt="Foto do prestador" class="w-16 h-16 rounded-[16px] object-cover" data-alt="A portrait photo of a professional female plumber in her 30s, looking reliable and confident, wearing a clean grey uniform. The background is softly blurred showing a clean, modern bathroom interior. Professional lighting, vibrant yet natural color palette, high resolution suitable for a modern service marketplace app profile picture." src="/static/img/wanderson.png">
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Mariana Costa</h3>
+<span class="inline-block bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm px-2 py-1 rounded-full mt-xs">Encanadora</span>
+</div>
+<div class="flex items-center gap-1 text-primary">
+<span class="w-2 h-2 rounded-full bg-yellow-400"></span>
+<span class="font-label-sm text-label-sm">Pendente</span>
+</div>
+</div>
+<div class="flex items-center gap-md mt-sm text-secondary">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span class="font-body-md text-body-md">28 Out</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="font-body-md text-body-md">09:30</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low px-md py-sm flex gap-sm border-t border-surface-variant">
+<button class="flex-1 border border-outline font-label-lg text-label-lg text-on-surface py-2 rounded-lg hover:bg-surface-variant transition-colors font-bold">
+                        Chat
+                    </button>
+<button class="flex-1 bg-primary-container text-on-primary-container font-label-lg text-label-lg py-2 rounded-md hover:bg-primary-fixed-dim transition-colors font-bold">Detalhes</button>
+</div>
+</div>
+</div>
+<!-- Tab Content: Histórico (Hidden by default) -->
+<div class="space-y-md hidden" id="content-historico">
+<!-- Histórico Card 1 -->
+<div class="bg-surface-container-lowest rounded-[16px] ambient-shadow-lvl1 overflow-hidden flex flex-col opacity-80">
+<div class="p-md flex items-start gap-sm relative">
+<img alt="Foto do prestador" class="w-16 h-16 rounded-[16px] object-cover grayscale-[20%]" data-alt="A photo of a professional painter, a man in his late 20s, wearing clean white overalls with slight paint specks. He looks satisfied and trustworthy. Background is a freshly painted modern living room wall. High quality, friendly corporate aesthetic." src="/static/img/marcos.jpeg">
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Carlos Eduardo</h3>
+<span class="inline-block bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm px-2 py-1 rounded-full mt-xs">Pintor</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary">Concluído</span>
+</div>
+<div class="flex items-center gap-md mt-sm text-secondary">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span class="font-body-md text-body-md">15 Out</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low px-md py-sm flex border-t border-surface-variant">
+<button class="w-full bg-primary-container text-on-primary-container font-label-lg text-label-lg py-2 rounded-lg hover:bg-primary-fixed-dim transition-colors font-bold flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">star</span> Avaliar Serviço
+                    </button>
+</div>
+</div>
+        </div>
+    </div>
+</main>
+<!-- BottomNavBar -->
+
+<!-- Simple Tab Switching Logic -->
+<script>
+        function switchTab(tabId) {
+            const proximosBtn = document.getElementById('tab-proximos');
+            const historicoBtn = document.getElementById('tab-historico');
+            const proximosContent = document.getElementById('content-proximos');
+            const historicoContent = document.getElementById('content-historico');
+
+            if (tabId === 'proximos') {
+                // Update Buttons
+                proximosBtn.className = "flex-1 py-2 text-center font-label-lg text-label-lg rounded-md bg-surface text-on-surface shadow-sm font-bold transition-all";
+                historicoBtn.className = "flex-1 py-2 text-center font-label-lg text-label-lg rounded-md text-on-surface-variant hover:bg-surface-variant transition-all";
+
+                // Update Content
+                proximosContent.classList.remove('hidden');
+                historicoContent.classList.add('hidden');
+            } else {
+                // Update Buttons
+                historicoBtn.className = "flex-1 py-2 text-center font-label-lg text-label-lg rounded-md bg-surface text-on-surface shadow-sm font-bold transition-all";
+                proximosBtn.className = "flex-1 py-2 text-center font-label-lg text-label-lg rounded-md text-on-surface-variant hover:bg-surface-variant transition-all";
+
+                // Update Content
+                historicoContent.classList.remove('hidden');
+                proximosContent.classList.add('hidden');
+            }
+        }
+    </script>
+
+
+{% include 'components/bottom_nav.html' %}
+<script src="/static/js/app.js"></script>
+</body></html>

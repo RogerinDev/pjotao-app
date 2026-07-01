@@ -1,0 +1,196 @@
+<!DOCTYPE html><html class="light bg-slate-50" lang="pt-BR" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>Pjotão - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Work+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed-variant": "#5b4300",
+                      "secondary-container": "#e2dfde",
+                      "error": "#ba1a1a",
+                      "tertiary-container": "#cccaca",
+                      "primary-fixed-dim": "#fabd00",
+                      "surface-container-highest": "#e2e2e2",
+                      "inverse-primary": "#fabd00",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#474747",
+                      "on-primary": "#1A1A1A",
+                      "primary-container": "#FFC107",
+                      "secondary": "#5f5e5e",
+                      "outline-variant": "#d4c5ab",
+                      "primary-fixed": "#ffdf9e",
+                      "on-error-container": "#93000a",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container": "#eeeeee",
+                      "on-secondary-container": "#636262",
+                      "surface": "#f9f9f9",
+                      "on-primary-container": "#1A1A1A",
+                      "on-surface": "#1a1c1c",
+                      "surface-container-high": "#e8e8e8",
+                      "primary": "#FFC107",
+                      "on-tertiary-container": "#555555",
+                      "on-primary-fixed": "#261a00",
+                      "secondary-fixed-dim": "#c8c6c5",
+                      "error-container": "#ffdad6",
+                      "on-tertiary": "#ffffff",
+                      "on-tertiary-fixed": "#1b1c1c",
+                      "surface-bright": "#f9f9f9",
+                      "tertiary-fixed-dim": "#c8c6c6",
+                      "on-background": "#1a1c1c",
+                      "surface-variant": "#e2e2e2",
+                      "background": "#f9f9f9",
+                      "inverse-surface": "#2f3131",
+                      "inverse-on-surface": "#f1f1f1",
+                      "tertiary": "#5f5e5e",
+                      "surface-dim": "#dadada",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed-variant": "#474746",
+                      "surface-tint": "#FFC107",
+                      "surface-container-low": "#f3f3f3",
+                      "on-surface-variant": "#4f4632",
+                      "on-secondary-fixed": "#1b1c1c",
+                      "outline": "#827660",
+                      "secondary-fixed": "#e5e2e1",
+                      "tertiary-fixed": "#e4e2e1"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "32px",
+                      "xs": "4px",
+                      "margin-desktop": "32px",
+                      "margin-mobile": "16px",
+                      "gutter": "16px",
+                      "lg": "24px",
+                      "base": "8px",
+                      "sm": "12px",
+                      "md": "16px",
+                      "safe": "env(safe-area-inset-bottom)"
+              },
+              "fontFamily": {
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "body-lg": ["Work Sans"],
+                      "body-md": ["Work Sans"],
+                      "title-lg": ["Plus Jakarta Sans"],
+                      "label-lg": ["Work Sans"],
+                      "label-sm": ["Work Sans"],
+                      "headline-lg-mobile": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                      "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}],
+                      "headline-lg-mobile": ["26px", {"lineHeight": "32px", "fontWeight": "700"}]
+              }
+            }
+          }
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .hide-scrollbar::-webkit-scrollbar {
+                display: none;
+            }
+            .hide-scrollbar {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        }
+</style>
+</head><body class="bg-slate-50 text-on-surface font-body-md antialiased h-[100dvh] w-full max-w-md mx-auto shadow-2xl overflow-hidden flex flex-col relative">
+{% include 'components/sidebar.html' %}
+
+<!-- TopAppBar Dinâmico -->
+<header class="flex justify-between items-center px-margin-mobile pt-6 pb-2 w-full shrink-0">
+    <div class="flex items-center gap-3">
+        <img src="/static/img/logo.png" alt="Pjotão Logo" class="h-14 object-contain shrink-0">
+        <div class="flex flex-col">
+            <h1 id="header-title" class="font-headline-md text-[22px] font-bold text-on-surface leading-tight">Olá, <span id="header-user-name">Visitante</span> 👋</h1>
+            <p class="text-on-surface-variant text-body-md mt-1">Do que você precisa hoje?</p>
+        </div>
+    </div>
+    <button id="header-bell-icon" class="text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-95 p-2 rounded-full shrink-0 relative">
+        <span class="material-symbols-outlined text-[28px]">notifications</span>
+    </button>
+</header>
+
+<!-- Main Scrollable Content -->
+<main class="flex-1 overflow-y-auto overscroll-y-contain hide-scrollbar">
+<div class="flex flex-col gap-5 pt-3 pb-24 min-h-[101vh]">
+    <!-- Search Bar -->
+    <div class="px-margin-mobile">
+        <div class="relative w-full shadow-sm rounded-full overflow-hidden bg-white border border-outline-variant focus-within:ring-2 focus-within:ring-primary focus-within:border-primary transition-all">
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant z-10">search</span>
+            <input id="search-input" class="w-full bg-transparent text-on-surface font-body-lg py-3.5 pl-12 pr-4 focus:outline-none placeholder:text-on-surface-variant border-none ring-0" placeholder="Buscar serviços ou profissionais..." type="text">
+        </div>
+    </div>
+
+    <!-- Default Home Content -->
+    <div id="default-home-content" class="flex flex-col gap-5">
+        <!-- Categorias Horizontal Scroll (Pills) -->
+        <section>
+            <h2 class="font-title-lg text-title-lg text-on-surface px-margin-mobile mb-3 font-bold">Categorias</h2>
+            <div class="flex overflow-x-auto gap-3 px-margin-mobile snap-x hide-scrollbar pb-2">
+                <button class="flex items-center gap-2 px-5 py-2.5 shrink-0 bg-white border border-outline-variant rounded-full snap-start hover:bg-primary/5 transition-colors shadow-sm active:scale-95 text-on-surface font-label-lg cat-btn" data-cat="encanador">
+                    <span class="text-xl">🚿</span> Encanador
+                </button>
+                <button class="flex items-center gap-2 px-5 py-2.5 shrink-0 bg-white border border-outline-variant rounded-full snap-start hover:bg-primary/5 transition-colors shadow-sm active:scale-95 text-on-surface font-label-lg cat-btn" data-cat="eletricista">
+                    <span class="text-xl">⚡</span> Eletricista
+                </button>
+                <button class="flex items-center gap-2 px-5 py-2.5 shrink-0 bg-white border border-outline-variant rounded-full snap-start hover:bg-primary/5 transition-colors shadow-sm active:scale-95 text-on-surface font-label-lg cat-btn" data-cat="handyman">
+                    <span class="text-xl">🪚</span> Montador
+                </button>
+                <button class="flex items-center gap-2 px-5 py-2.5 shrink-0 bg-white border border-outline-variant rounded-full snap-start hover:bg-primary/5 transition-colors shadow-sm active:scale-95 text-on-surface font-label-lg cat-btn" data-cat="">
+                    <span class="text-xl">🧹</span> Limpeza
+                </button>
+            </div>
+        </section>
+
+        <!-- Serviços Populares -->
+        <section>
+            <div class="flex justify-between items-end px-margin-mobile mb-3">
+                <h2 class="font-title-lg text-title-lg text-on-surface font-bold">Serviços Populares</h2>
+                <button class="text-primary font-label-lg active:scale-95 transition-transform font-bold">Ver todos</button>
+            </div>
+            <div id="quick-services-container" class="flex overflow-x-auto gap-4 px-margin-mobile snap-x hide-scrollbar pb-2 pt-1">
+                <!-- Injetado via JS -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Empty State Content -->
+    <div id="empty-state-content" class="hidden flex flex-col items-center justify-center text-center mt-12 py-8 px-margin-mobile">
+        <span class="material-symbols-outlined text-outline-variant text-[64px] mb-4">search_off</span>
+        <h3 class="font-title-lg font-bold text-on-surface mb-2">Puxa, não encontramos o que você procura.</h3>
+        <p class="text-on-surface-variant text-body-md mb-6 max-w-[280px]">Verifique a ortografia ou explore nossos serviços mais procurados.</p>
+        <button id="btn-limpar-busca" class="bg-surface-variant hover:bg-surface-container-high text-on-surface font-bold px-6 py-3 rounded-full transition-colors active:scale-95 shadow-sm tracking-wide">Limpar busca</button>
+    </div>
+
+    <!-- Recommended Providers List (Dynamic) -->
+    <section class="px-margin-mobile flex flex-col gap-4">
+        <h2 class="font-title-lg text-title-lg text-on-surface font-bold">Profissionais Recomendados</h2>
+        <div id="profissionais-container" class="flex flex-col gap-4">
+            <!-- Injetado via JS -->
+        </div>
+    </section>
+</div>
+</main>
+
+{% include 'components/bottom_nav.html' %}
+<script src="/static/js/app.js"></script>
+</body></html>

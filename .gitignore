@@ -1,0 +1,11 @@
+# Ambiente Virtual (para quando seus amigos criarem)
+venv/
+env/
+
+# Arquivos temporários do Python
+__pycache__/
+*.pyc
+
+# Banco de Dados Local
+*.db
+*.sqlite3

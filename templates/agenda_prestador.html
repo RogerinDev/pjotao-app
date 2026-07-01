@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="light">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+    <title>Pjotão - Minha Agenda</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#FFC107",
+                      "on-primary-container": "#1A1A1A",
+                      "primary": "#FFC107",
+                      "on-primary": "#1A1A1A",
+                      "background": "#f9f9f9",
+                      "on-background": "#1a1c1c",
+                      "surface": "#f9f9f9",
+                      "on-surface": "#1a1c1c",
+                      "surface-variant": "#e2e2e2",
+                      "on-surface-variant": "#4f4632",
+                      "outline": "#827660",
+                      "outline-variant": "#d4c5ab",
+                      "error": "#ba1a1a",
+                      "error-container": "#ffdad6",
+                      "on-error-container": "#410002"
+              },
+              "fontFamily": {
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "body-md": ["Work Sans"],
+              }
+            }
+          }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .hide-scrollbar::-webkit-scrollbar {
+                display: none;
+            }
+            .hide-scrollbar {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased h-[100dvh] w-full max-w-md mx-auto shadow-2xl overflow-hidden flex flex-col relative">
+
+{% include 'components/sidebar.html' %}
+
+<header class="flex justify-between items-center px-4 h-16 w-full z-40 shrink-0 bg-surface border-b border-surface-variant">
+    <button onclick="window.toggleSidebar(false)" class="text-on-surface hover:bg-surface-variant p-2 rounded-full active:scale-95 transition-transform duration-200" aria-label="Menu">
+        <span class="material-symbols-outlined">menu</span>
+    </button>
+    <span class="font-headline-md font-bold text-lg">Programação de Serviços</span>
+    <div class="w-10"></div>
+</header>
+
+<main class="flex-1 flex flex-col h-full overflow-hidden">
+    <!-- Tabs -->
+    <div class="flex px-4 border-b border-outline-variant/30 mt-2 shrink-0">
+        <button id="tab-proximos" class="flex-1 pb-3 text-center font-bold text-primary border-b-2 border-primary transition-colors">Próximos</button>
+        <button id="tab-historico" class="flex-1 pb-3 text-center font-bold text-on-surface-variant border-b-2 border-transparent hover:text-on-surface transition-colors">Histórico</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto overscroll-y-contain hide-scrollbar pb-24 pt-4 px-4 relative">
+        <!-- Lista de Próximos -->
+        <div id="lista-proximos" class="flex flex-col gap-4">
+            <!-- Mock Card 1 -->
+            <div class="bg-white rounded-2xl p-5 border border-outline-variant/30 shadow-sm flex flex-col gap-3">
+                <div class="flex justify-between items-start">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center font-bold text-lg text-on-surface">M</div>
+                        <div>
+                            <h3 class="font-bold text-on-surface leading-tight">Marcos Silva</h3>
+                            <p class="text-xs text-on-surface-variant mt-0.5">Reparo Hidráulico</p>
+                        </div>
+                    </div>
+                    <span class="bg-primary/20 text-on-surface font-bold text-xs px-2 py-1 rounded">R$ 150</span>
+                </div>
+                
+                <div class="flex flex-col gap-1.5 mt-2 bg-surface-container-low p-3 rounded-xl border border-outline-variant/20">
+                    <div class="flex items-center gap-2 text-sm text-on-surface">
+                        <span class="material-symbols-outlined text-[18px] text-primary">calendar_today</span>
+                        <span>Amanhã, 14:00</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-sm text-on-surface">
+                        <span class="material-symbols-outlined text-[18px] text-primary">location_on</span>
+                        <span class="line-clamp-1">Rua das Flores, 123 - Centro</span>
+                    </div>
+                </div>
+
+                <div class="flex gap-2 mt-2">
+                    <button class="flex-1 bg-surface-variant hover:bg-surface-container-high text-on-surface font-bold py-2.5 rounded-xl transition-colors active:scale-95 flex justify-center items-center gap-2">
+                        <span class="material-symbols-outlined text-[18px]">close</span> Cancelar
+                    </button>
+                    <button class="flex-1 bg-primary text-on-primary font-bold py-2.5 rounded-xl transition-colors active:scale-95 shadow-sm flex justify-center items-center gap-2">
+                        <span class="material-symbols-outlined text-[18px]">check</span> Concluir
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mock Card 2 -->
+            <div class="bg-white rounded-2xl p-5 border border-outline-variant/30 shadow-sm flex flex-col gap-3">
+                <div class="flex justify-between items-start">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center font-bold text-lg text-on-surface">A</div>
+                        <div>
+                            <h3 class="font-bold text-on-surface leading-tight">Ana Beatriz</h3>
+                            <p class="text-xs text-on-surface-variant mt-0.5">Instalação de Chuveiro</p>
+                        </div>
+                    </div>
+                    <span class="bg-primary/20 text-on-surface font-bold text-xs px-2 py-1 rounded">R$ 80</span>
+                </div>
+                
+                <div class="flex flex-col gap-1.5 mt-2 bg-surface-container-low p-3 rounded-xl border border-outline-variant/20">
+                    <div class="flex items-center gap-2 text-sm text-on-surface">
+                        <span class="material-symbols-outlined text-[18px] text-primary">calendar_today</span>
+                        <span>15 de Julho, 09:00</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-sm text-on-surface">
+                        <span class="material-symbols-outlined text-[18px] text-primary">location_on</span>
+                        <span class="line-clamp-1">Av. Paulista, 1000 - Bela Vista</span>
+                    </div>
+                </div>
+
+                <div class="flex gap-2 mt-2">
+                    <button class="flex-1 bg-surface-variant hover:bg-surface-container-high text-on-surface font-bold py-2.5 rounded-xl transition-colors active:scale-95 flex justify-center items-center gap-2">
+                        <span class="material-symbols-outlined text-[18px]">close</span> Cancelar
+                    </button>
+                    <button class="flex-1 bg-primary text-on-primary font-bold py-2.5 rounded-xl transition-colors active:scale-95 shadow-sm flex justify-center items-center gap-2">
+                        <span class="material-symbols-outlined text-[18px]">check</span> Concluir
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lista Histórico (Hidden initially) -->
+        <div id="lista-historico" class="hidden flex flex-col gap-4">
+             <div class="bg-white/60 rounded-2xl p-5 border border-outline-variant/30 flex flex-col gap-3 opacity-75">
+                <div class="flex justify-between items-start">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center font-bold text-on-surface">C</div>
+                        <div>
+                            <h3 class="font-bold text-on-surface leading-tight">Carlos Dias</h3>
+                            <p class="text-xs text-on-surface-variant mt-0.5">Desentupimento</p>
+                        </div>
+                    </div>
+                    <span class="text-on-surface font-bold text-xs">R$ 200</span>
+                </div>
+                <div class="flex items-center justify-between mt-2 pt-2 border-t border-outline-variant/20">
+                     <span class="text-xs text-on-surface-variant">Ontem</span>
+                     <span class="text-xs font-bold text-green-700 flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">done_all</span> Concluído</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+{% include 'components/bottom_nav.html' %}
+
+<script src="/static/js/app.js"></script>
+<script>
+    // Tab switching logic
+    document.addEventListener('DOMContentLoaded', () => {
+        const tabProximos = document.getElementById('tab-proximos');
+        const tabHistorico = document.getElementById('tab-historico');
+        const listaProximos = document.getElementById('lista-proximos');
+        const listaHistorico = document.getElementById('lista-historico');
+
+        if(tabProximos && tabHistorico && listaProximos && listaHistorico) {
+            tabProximos.addEventListener('click', () => {
+                tabProximos.classList.add('text-primary', 'border-primary');
+                tabProximos.classList.remove('text-on-surface-variant', 'border-transparent');
+                
+                tabHistorico.classList.remove('text-primary', 'border-primary');
+                tabHistorico.classList.add('text-on-surface-variant', 'border-transparent');
+                
+                listaProximos.classList.remove('hidden');
+                listaHistorico.classList.add('hidden');
+            });
+
+            tabHistorico.addEventListener('click', () => {
+                tabHistorico.classList.add('text-primary', 'border-primary');
+                tabHistorico.classList.remove('text-on-surface-variant', 'border-transparent');
+                
+                tabProximos.classList.remove('text-primary', 'border-primary');
+                tabProximos.classList.add('text-on-surface-variant', 'border-transparent');
+                
+                listaHistorico.classList.remove('hidden');
+                listaProximos.classList.add('hidden');
+            });
+        }
+    });
+</script>
+</body>
+</html>

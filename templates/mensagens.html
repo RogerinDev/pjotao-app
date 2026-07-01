@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="light">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+    <title>Pjotão - Mensagens</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#FFC107",
+                      "on-primary-container": "#1A1A1A",
+                      "primary": "#FFC107",
+                      "on-primary": "#1A1A1A",
+                      "background": "#f9f9f9",
+                      "on-background": "#1a1c1c",
+                      "surface": "#f9f9f9",
+                      "on-surface": "#1a1c1c",
+                      "surface-variant": "#e2e2e2",
+                      "on-surface-variant": "#4f4632",
+                      "outline": "#827660",
+                      "outline-variant": "#d4c5ab",
+                      "error": "#ba1a1a",
+                      "error-container": "#ffdad6",
+                      "on-error-container": "#410002"
+              },
+              "fontFamily": {
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "body-md": ["Work Sans"],
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased h-[100dvh] w-full max-w-md mx-auto shadow-2xl overflow-hidden flex flex-col relative">
+
+{% include 'components/sidebar.html' %}
+
+<header class="flex justify-between items-center px-4 h-16 w-full z-40 shrink-0 bg-surface border-b border-surface-variant">
+    <button onclick="window.location.href='/home'" class="text-on-surface hover:bg-surface-variant p-2 rounded-full active:scale-95 transition-transform duration-200" aria-label="Voltar">
+        <span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span>
+    </button>
+    <span class="font-headline-md font-bold text-lg">Mensagens</span>
+    <div class="w-10"></div>
+</header>
+
+<main class="flex-1 overflow-y-auto pb-24 pt-4 px-4">
+    <div id="conversas-list" class="flex flex-col gap-2">
+        <!-- Rendered by JS -->
+    </div>
+    <div id="conversas-empty" class="hidden flex flex-col items-center justify-center mt-20 opacity-60">
+        <span class="material-symbols-outlined text-[64px] mb-4">chat_bubble_outline</span>
+        <p class="font-bold">Nenhuma conversa ainda.</p>
+    </div>
+</main>
+
+{% include 'components/bottom_nav.html' %}
+
+<script src="/static/js/app.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        if (typeof window.loadConversas === 'function') {
+            window.loadConversas();
+        }
+    });
+</script>
+</body>
+</html>
