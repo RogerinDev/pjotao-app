@@ -116,22 +116,24 @@
 <!-- Content Canvas -->
 <main class="w-full max-w-[1200px] mx-auto pt-16 md:pt-0 flex-1 overflow-y-auto no-scrollbar">
 <!-- Transactional TopAppBar (Overridden for back action) -->
-<header class="fixed top-0 left-0 w-full z-50 bg-surface md:static h-16 flex items-center justify-between px-margin-mobile shadow-sm">
-<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors text-primary" onclick="history.back()"
-</button>
-<h1 class="font-headline-md text-headline-md text-on-surface">Agendar Serviço</h1>
-<img src="/static/img/logo.png" alt="Logo" class="h-8 object-contain"> <!-- Spacer -->
-
+<header class="flex items-center justify-between p-4 bg-white shadow-sm fixed top-0 w-full z-50">
+    <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors text-primary" onclick="history.back()">
+        <span class="material-symbols-outlined">arrow_back</span>
+    </button>
+    <h1 class="font-headline-md text-headline-md text-on-surface flex-1 text-center">Agendar Serviço</h1>
+    <div class="w-10 flex justify-end">
+        <img src="/static/img/logo.png" alt="Logo" class="h-8 object-contain">
+    </div>
 </header>
-<div class="px-margin-mobile py-lg max-w-2xl mx-auto space-y-xl">
+<div class="px-margin-mobile pt-24 pb-lg max-w-2xl mx-auto space-y-xl mt-4">
 <!-- Provider Profile Summary -->
 <section class="bg-surface-container-lowest rounded-xl p-md shadow-[0_2px_8px_rgba(0,0,0,0.06)] flex items-center gap-md">
-<img class="w-16 h-16 rounded-full object-cover" data-alt="A professional headshot of a friendly electrician named Roberto wearing a yellow safety vest over a dark polo shirt. He is smiling warmly in front of a slightly blurred residential background with warm, bright daytime lighting. The style is a high-quality modern corporate portrait, conveying trust and reliability." src="/static/img/roberto.png">
+<img id="agendamento-prestador-img" class="w-16 h-16 rounded-full object-cover" src="/static/img/roberto.png">
 <div>
-<h2 class="font-title-lg text-title-lg text-on-surface">Roberto Alves</h2>
+<h2 id="agendamento-prestador-nome" class="font-title-lg text-title-lg text-on-surface">Carregando...</h2>
 <p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1">
 <span class="material-symbols-outlined text-primary-container text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
-                        4.9 (120 avaliações)
+                        <span id="agendamento-prestador-rating">4.9 (120 avaliações)</span>
                     </p>
 <div class="mt-2 inline-flex items-center gap-1 bg-surface-container px-2 py-1 rounded-full">
 <div class="w-2 h-2 rounded-full bg-green-500"></div>
@@ -139,66 +141,39 @@
 </div>
 </div>
 </section>
+
+<!-- Service Type Section -->
+<section class="space-y-sm">
+    <h3 class="font-title-lg text-title-lg text-on-surface flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 0;">build</span>
+        Tipo de Serviço
+    </h3>
+    <select id="tipo-servico" class="w-full p-3 border border-surface-variant rounded-lg bg-surface-container-lowest text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none shadow-[0_2px_8px_rgba(0,0,0,0.06)]" required>
+        <option value="" disabled selected>Selecione uma categoria...</option>
+        <option value="Instalação">Instalação</option>
+        <option value="Manutenção">Manutenção</option>
+        <option value="Reparo Geral">Reparo Geral</option>
+        <option value="Limpeza">Limpeza</option>
+        <option value="Outro">Outro</option>
+    </select>
+</section>
+
 <!-- Calendar Section -->
 <section class="space-y-sm">
-<h3 class="font-title-lg text-title-lg text-on-surface flex items-center gap-2">
-<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 0;">calendar_month</span>
-                    Selecione a Data
-                </h3>
-<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
-<!-- Fake Calendar Header -->
-<div class="flex items-center justify-between mb-md">
-<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">chevron_left</span></button>
-<span class="font-label-lg text-label-lg font-semibold">Outubro 2023</span>
-<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">chevron_right</span></button>
-</div>
-<!-- Days Grid -->
-<div class="grid grid-cols-7 gap-xs text-center font-label-sm text-label-sm text-on-surface-variant mb-2">
-<div class="">D</div><div class="">S</div><div class="">T</div><div class="">Q</div><div class="">Q</div><div class="">S</div><div class="">S</div>
-</div>
-<div class="grid grid-cols-7 gap-xs text-center font-body-md text-body-md">
-<div class="py-2 text-surface-dim">29</div><div class="py-2 text-surface-dim">30</div>
-<div class="py-2 hover:bg-surface-container rounded-lg cursor-pointer transition-colors day-btn" data-day="1">1</div>
-<div class="py-2 hover:bg-surface-container rounded-lg cursor-pointer transition-colors day-btn" data-day="2">2</div>
-<div class="py-2 hover:bg-surface-container rounded-lg cursor-pointer transition-colors day-btn" data-day="3">3</div>
-<div class="py-2 hover:bg-surface-container rounded-lg cursor-pointer transition-colors day-btn" data-day="4">4</div>
-<div class="py-2 hover:bg-surface-container rounded-lg cursor-pointer transition-colors day-btn" data-day="5">5</div>
-<div class="py-2 hover:bg-surface-container rounded-lg cursor-pointer transition-colors day-btn" data-day="6">6</div>
-<div class="py-2 hover:bg-surface-container rounded-lg cursor-pointer transition-colors day-btn" data-day="7">7</div>
-<div class="py-2 hover:bg-surface-container rounded-lg cursor-pointer transition-colors day-btn" data-day="8">8</div>
-<div class="py-2 hover:bg-surface-container rounded-lg cursor-pointer transition-colors day-btn" data-day="9">9</div>
-<div class="py-2 hover:bg-surface-container rounded-lg cursor-pointer transition-colors day-btn" data-day="10">10</div>
-<div class="py-2 hover:bg-surface-container rounded-lg cursor-pointer transition-colors day-btn" data-day="11">11</div>
-<div class="py-2 hover:bg-surface-container rounded-lg cursor-pointer transition-colors day-btn" data-day="12">12</div>
-</div>
-</div>
+    <h3 class="font-title-lg text-title-lg text-on-surface flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 0;">calendar_month</span>
+        Selecione a Data
+    </h3>
+    <input type="date" id="data-agendamento" class="w-full p-3 border border-surface-variant rounded-lg bg-surface-container-lowest text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none shadow-[0_2px_8px_rgba(0,0,0,0.06)]" required>
 </section>
+
 <!-- Time Slots Section -->
 <section class="space-y-sm">
-<h3 class="font-title-lg text-title-lg text-on-surface flex items-center gap-2">
-<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 0;">schedule</span>
-                    Horários Disponíveis
-                </h3>
-<div class="space-y-md">
-<!-- Morning -->
-<div>
-<h4 class="font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-wider">Manhã</h4>
-<div class="flex flex-wrap gap-sm">
-<button class="px-4 py-2 rounded-lg border border-surface-variant text-on-surface hover:border-primary transition-colors time-btn" data-time="08:00">08:00</button>
-<button class="px-4 py-2 rounded-lg border border-surface-variant text-on-surface hover:border-primary transition-colors time-btn" data-time="09:30">09:30</button>
-<button class="px-4 py-2 rounded-lg border border-surface-variant text-on-surface hover:border-primary transition-colors time-btn" data-time="11:00">11:00</button>
-</div>
-</div>
-<!-- Afternoon -->
-<div>
-<h4 class="font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-wider">Tarde</h4>
-<div class="flex flex-wrap gap-sm">
-<button class="px-4 py-2 rounded-lg border border-surface-variant text-on-surface hover:border-primary transition-colors time-btn" data-time="14:00">14:00</button>
-<button class="px-4 py-2 rounded-lg border border-surface-variant text-on-surface opacity-50 cursor-not-allowed line-through">15:30</button>
-<button class="px-4 py-2 rounded-lg border border-surface-variant text-on-surface hover:border-primary transition-colors time-btn" data-time="17:00">17:00</button>
-</div>
-</div>
-</div>
+    <h3 class="font-title-lg text-title-lg text-on-surface flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 0;">schedule</span>
+        Horários Disponíveis
+    </h3>
+    <input type="time" id="hora-agendamento" class="w-full p-3 border border-surface-variant rounded-lg bg-surface-container-lowest text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none shadow-[0_2px_8px_rgba(0,0,0,0.06)]" required>
 </section>
 <!-- Description Section -->
 <section class="space-y-sm">
@@ -206,7 +181,7 @@
 <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 0;">description</span>
                     Detalhes do Serviço
                 </h3>
-<textarea class="w-full rounded-xl border-surface-variant bg-surface-container-lowest p-md font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none shadow-[0_2px_8px_rgba(0,0,0,0.06)]" placeholder="Descreva brevemente o problema ou o que precisa ser feito..." rows="4"></textarea>
+<textarea id="agendamento-descricao" class="w-full rounded-xl border-surface-variant bg-surface-container-lowest p-md font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none shadow-[0_2px_8px_rgba(0,0,0,0.06)]" placeholder="Descreva brevemente o problema ou o que precisa ser feito..." rows="4"></textarea>
 </section>
 <!-- Primary Action -->
 <button id="btn-confirm-booking" class="w-full bg-primary text-on-primary font-headline-md text-headline-md py-4 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.1)] hover:bg-primary-fixed-dim transition-colors active:scale-[0.98]">

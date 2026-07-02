@@ -10,6 +10,59 @@ function navigateTo(page) {
     window.location.href = page;
 }
 
+// --- Acessibilidade (a11y) ---
+const a11yStyle = document.createElement('style');
+a11yStyle.textContent = `
+    html.high-contrast body { background-color: #121212 !important; color: #ffffff !important; }
+    html.high-contrast .bg-surface, html.high-contrast .bg-white, html.high-contrast .bg-slate-50 { background-color: #000000 !important; border-color: #FFC107 !important; }
+    html.high-contrast .text-on-surface, html.high-contrast .text-on-surface-variant, html.high-contrast .text-gray-800 { color: #ffffff !important; }
+    html.high-contrast .bg-surface-variant { background-color: #333333 !important; }
+    html.high-contrast .text-primary { color: #FFC107 !important; }
+    html.high-contrast .border-surface-variant, html.high-contrast .border-outline-variant { border-color: #FFC107 !important; }
+`;
+document.head.appendChild(a11yStyle);
+
+function applyAccessibilitySettings() {
+    const fontSizeOffset = parseInt(localStorage.getItem('a11y_font_size') || '0');
+    const highContrast = localStorage.getItem('a11y_high_contrast') === 'true';
+
+    // Apply Font Size
+    document.documentElement.classList.remove('text-base', 'text-lg', 'text-xl');
+    if (fontSizeOffset === 0) document.documentElement.classList.add('text-base');
+    else if (fontSizeOffset === 1) document.documentElement.classList.add('text-lg');
+    else if (fontSizeOffset >= 2) document.documentElement.classList.add('text-xl');
+
+    // Apply High Contrast
+    if (highContrast) {
+        document.documentElement.classList.add('high-contrast');
+    } else {
+        document.documentElement.classList.remove('high-contrast');
+    }
+
+    // Update UI if elements exist
+    const toggle = document.getElementById('toggle-high-contrast');
+    if (toggle) {
+        toggle.checked = highContrast;
+    }
+}
+
+window.changeFontSize = function(delta) {
+    let current = parseInt(localStorage.getItem('a11y_font_size') || '0');
+    current += delta;
+    if (current < 0) current = 0;
+    if (current > 2) current = 2; // Limit max zoom
+    localStorage.setItem('a11y_font_size', current.toString());
+    applyAccessibilitySettings();
+};
+
+window.toggleHighContrast = function(isActive) {
+    localStorage.setItem('a11y_high_contrast', isActive.toString());
+    applyAccessibilitySettings();
+};
+
+// Run immediately to prevent FOUC
+applyAccessibilitySettings();
+
 // --- Protected Routes Helper ---
 function requireAuth() {
     if (!CURRENT_CLIENT_ID) {
@@ -61,10 +114,9 @@ window.setLoading = function(buttonId, isLoading, defaultText = 'Salvar') {
 function hydrateSidebar() {
     const avatar = document.getElementById('sidebar-avatar');
     const nome = document.getElementById('sidebar-nome');
-    const tipo = document.getElementById('sidebar-tipo');
     const footer = document.getElementById('sidebar-footer');
     
-    if (!avatar || !nome || !tipo || !footer) return;
+    if (!avatar || !nome || !footer) return;
 
     if (CURRENT_CLIENT_ID) {
         avatar.innerText = CURRENT_CLIENT_NOME ? CURRENT_CLIENT_NOME.charAt(0).toUpperCase() : 'U';
@@ -72,17 +124,14 @@ function hydrateSidebar() {
         
         const userTipo = sessionStorage.getItem('user_tipo') || 'cliente';
         
+        // Avaliacao (both client and prestador have it now)
+        const avaliacaoEl = document.getElementById('sidebar-avaliacao');
+        const avaliacaoValEl = document.getElementById('sidebar-avaliacao-val');
+        if (avaliacaoEl && avaliacaoValEl) {
+            avaliacaoValEl.innerText = sessionStorage.getItem('user_avaliacao') || '5.0';
+        }
+        
         if (userTipo === 'prestador') {
-            tipo.innerText = 'Perfil Profissional';
-            
-            // Avaliacao
-            const avaliacaoEl = document.getElementById('sidebar-avaliacao');
-            const avaliacaoValEl = document.getElementById('sidebar-avaliacao-val');
-            if (avaliacaoEl && avaliacaoValEl) {
-                avaliacaoEl.classList.remove('hidden');
-                avaliacaoValEl.innerText = sessionStorage.getItem('user_avaliacao') || '4.9';
-            }
-            
             // Agenda Text and Route
             const agendaBtn = document.getElementById('sidebar-agenda-btn');
             const agendaText = document.getElementById('sidebar-agenda-text');
@@ -90,8 +139,6 @@ function hydrateSidebar() {
                 agendaText.innerText = 'Programação de Serviços';
                 agendaBtn.setAttribute('data-route', '/agenda_prestador');
             }
-        } else {
-            tipo.innerText = 'Cliente logado';
         }
         
         footer.innerHTML = `
@@ -102,7 +149,6 @@ function hydrateSidebar() {
     } else {
         avatar.innerText = 'G';
         nome.innerText = 'Visitante';
-        tipo.innerText = 'Deslogado';
         
         footer.innerHTML = `
             <button onclick="navigateTo('/login')" class="w-full text-left p-3 hover:bg-surface-variant text-primary rounded-xl font-semibold flex items-center gap-3 transition-colors active:scale-95"><span class="material-symbols-outlined">login</span> Entrar</button>
@@ -412,6 +458,16 @@ document.addEventListener('DOMContentLoaded', () => {
                     const elNome = document.getElementById('perfil-nome');
                     if(elNome) elNome.innerText = data.nome;
                     
+                    const btnAgendar = document.getElementById('btn-agendar-bottom');
+                    if (btnAgendar) {
+                        btnAgendar.onclick = () => window.location.href = '/agendamento/' + prestadorId;
+                    }
+                    
+                    const btnContatar = document.getElementById('btn-contatar-bottom');
+                    if (btnContatar) {
+                        btnContatar.onclick = () => window.location.href = '/chat/' + data.usuario_id;
+                    }
+                    
                     const elRating = document.getElementById('perfil-rating');
                     if(elRating) elRating.innerText = data.avaliacao_media || '4.9';
                     
@@ -468,59 +524,94 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --- AGENDAMENTO ---
-    if (page === 'agendamento') {
+    if (path.startsWith('/agendamento')) {
         if (!requireAuth()) return;
 
-        let selectedDay = null;
-        let selectedTime = null;
+        // Extract ID from URL path (e.g. /agendamento/1)
+        const pathParts = path.split('/');
+        const prestadorId = pathParts[pathParts.length - 1];
+        
+        function applyFallback() {
+            document.getElementById('agendamento-prestador-img').src = '/static/img/roberto.png';
+            document.getElementById('agendamento-prestador-nome').innerText = 'Roberto Alves';
+            document.getElementById('agendamento-prestador-rating').innerText = '4.9 (120 avaliações)';
+        }
 
-        const days = document.querySelectorAll('main section:nth-child(1) button');
-        days.forEach(day => {
-            day.addEventListener('click', (e) => {
-                days.forEach(d => {
-                    d.classList.remove('bg-primary', 'text-on-primary');
-                    d.classList.add('bg-surface-container-highest', 'text-on-surface');
+        if (prestadorId && !isNaN(prestadorId)) {
+            fetch(`${API_BASE}/prestadores/${prestadorId}`)
+                .then(res => {
+                    if (!res.ok) throw new Error('Not found');
+                    return res.json();
+                })
+                .then(data => {
+                    if (data.error) {
+                        applyFallback();
+                        return;
+                    }
+                    const imgUrl = data.foto_url || '/static/img/roberto.png';
+                    document.getElementById('agendamento-prestador-img').src = imgUrl;
+                    document.getElementById('agendamento-prestador-nome').innerText = data.nome;
+                    document.getElementById('agendamento-prestador-rating').innerText = data.avaliacao_media || '4.9 (120 avaliações)';
+                })
+                .catch(() => {
+                    applyFallback();
                 });
-                e.currentTarget.classList.remove('bg-surface-container-highest', 'text-on-surface');
-                e.currentTarget.classList.add('bg-primary', 'text-on-primary');
-                selectedDay = e.currentTarget.querySelector('.font-title-lg').innerText;
-            });
-        });
+        } else {
+            applyFallback();
+        }
 
-        const times = document.querySelectorAll('main section:nth-child(2) button');
-        times.forEach(time => {
-            time.addEventListener('click', (e) => {
-                times.forEach(t => {
-                    t.classList.remove('bg-primary-container', 'border-primary');
-                    t.classList.add('bg-surface-container-lowest', 'border-outline-variant');
-                });
-                e.currentTarget.classList.remove('bg-surface-container-lowest', 'border-outline-variant');
-                e.currentTarget.classList.add('bg-primary-container', 'border-primary');
-                selectedTime = e.currentTarget.innerText;
-            });
-        });
+        // Set min date to today for the native date input
+        const dateInput = document.getElementById('data-agendamento');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.setAttribute('min', today);
+        }
 
-        const confirmBtn = document.querySelector('main > button.bg-primary');
+        const confirmBtn = document.getElementById('btn-confirm-booking');
         if (confirmBtn) {
-            confirmBtn.addEventListener('click', () => {
-                if (!selectedDay) selectedDay = '15'; 
-                if (!selectedTime) selectedTime = '14:00'; 
-
-                const prestadorId = localStorage.getItem('selected_prestador_id') || 1;
+            confirmBtn.addEventListener('click', async (e) => {
+                e.preventDefault();
                 
-                fetch(`${API_BASE}/agendamentos`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        cliente_id: CURRENT_CLIENT_ID,
-                        prestador_id: prestadorId,
-                        data: `${selectedDay} Out`,
-                        horario: selectedTime,
-                        status: 'Confirmado'
-                    })
-                }).then(() => {
-                    navigateTo('/sucesso_agendamento');
-                });
+                const dataInput = document.getElementById('data-agendamento')?.value;
+                const horaInput = document.getElementById('hora-agendamento')?.value;
+                const tipoServico = document.getElementById('tipo-servico')?.value;
+                const descricao = document.getElementById('agendamento-descricao')?.value || '';
+                
+                if (!dataInput || !horaInput) {
+                    alert('Por favor, preencha a data e hora.');
+                    return;
+                }
+                
+                if (!tipoServico) {
+                    alert('Por favor, selecione o Tipo de Serviço.');
+                    return;
+                }
+                
+                const servicoFinal = `[${tipoServico}] ${descricao}`.trim();
+                
+                try {
+                    const res = await fetch(`${API_BASE}/agendamentos`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            cliente_id: CURRENT_CLIENT_ID,
+                            prestador_id: prestadorId || '2', // Fallback to Roberto's ID (usually 2) if missing
+                            servico_descricao: servicoFinal,
+                            data_hora: `${dataInput}T${horaInput}:00`
+                        })
+                    });
+                    if (res.status === 201 || res.status === 200) {
+                        const prestadorNomeEl = document.getElementById('agendamento-prestador-nome');
+                        const nomePrestador = prestadorNomeEl ? prestadorNomeEl.innerText : 'Profissional';
+                        sessionStorage.setItem('ultimoAgendamento', JSON.stringify({ data: dataInput, hora: horaInput, prestador: nomePrestador }));
+                        window.location.href = '/sucesso_agendamento';
+                    } else {
+                        const data = await res.json();
+                        alert('Erro: ' + (data.error || 'Não foi possível agendar.'));
+                    }
+                } catch (err) {
+                    alert('Erro de conexão ao tentar agendar.');
+                }
             });
         }
     }
@@ -528,98 +619,106 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- MEUS AGENDAMENTOS ---
     if (page === 'meus_agendamentos') {
         if (!requireAuth()) return;
-
-        const tabs = document.querySelectorAll('main > div.flex.border-b button');
-        const contentArea = document.querySelector('main > div.flex.flex-col.gap-4');
         
-        let currentTab = 'Proximos';
-
-        function renderAgendamentos() {
-            if(!contentArea) return;
-            contentArea.innerHTML = '';
-            
-            fetch(`${API_BASE}/agendamentos/${CURRENT_CLIENT_ID}`)
-                .then(res => res.json())
-                .then(data => {
-                    let list = [];
-                    if(currentTab === 'Proximos') {
-                        list = data.filter(a => a.status === 'Confirmado');
-                        if (list.length === 0) {
-                            contentArea.innerHTML = '<p class="text-on-surface-variant text-center mt-8 font-body-md">Nenhum agendamento próximo.</p>';
-                        }
-                    } else {
-                        list = data.filter(a => a.status === 'Concluído');
-                        if (list.length === 0) {
-                            contentArea.innerHTML = '<p class="text-on-surface-variant text-center mt-8 font-body-md">Nenhum histórico disponível.</p>';
-                        }
-                    }
-
-                    list.forEach(item => {
-                        const parts = item.data.split(' ');
-                        const dia = parts[0] || '12';
-                        const mes = parts[1] || 'Out';
-
-                        const card = document.createElement('div');
-                        card.className = 'bg-surface-container-lowest rounded-2xl p-4 border border-surface-container shadow-sm transition-all duration-200 hover:shadow-md';
-                        card.innerHTML = `
-                            <div class="flex justify-between items-start mb-3">
-                                <div class="flex gap-3">
-                                    <div class="w-12 h-12 rounded-full bg-primary-container text-primary flex flex-col items-center justify-center shrink-0">
-                                        <span class="font-title-lg text-sm leading-tight">${dia}</span>
-                                        <span class="font-label-sm text-[10px] uppercase">${mes}</span>
-                                    </div>
-                                    <div>
-                                        <h3 class="font-title-lg text-title-lg text-on-surface leading-tight font-bold">${item.prestador}</h3>
-                                        <p class="font-label-sm text-label-sm text-on-surface-variant">${item.servico}</p>
-                                    </div>
-                                </div>
-                                <span class="bg-primary-container/20 text-primary px-2 py-1 rounded-md font-label-sm text-[10px] uppercase tracking-wider font-semibold">${item.status}</span>
-                            </div>
-                            <div class="flex items-center gap-2 text-on-surface-variant mb-4">
-                                <span class="material-symbols-outlined" style="font-size: 16px;">schedule</span>
-                                <span class="font-label-sm text-sm">${item.horario}</span>
-                            </div>
-                            <div class="flex gap-2">
-                                ${currentTab === 'Proximos' 
-                                    ? `<button class="btn-concluir flex-1 bg-primary text-on-primary font-label-lg py-2 rounded-xl active:scale-95 transition-transform">Concluir Serviço</button>
-                                       <button class="flex-1 bg-surface-container-highest text-on-surface font-label-lg py-2 rounded-xl active:scale-95 transition-transform border border-outline-variant">Remarcar</button>`
-                                    : `<button class="btn-avaliar flex-1 bg-primary text-on-primary font-label-lg py-2 rounded-xl active:scale-95 transition-transform">Avaliar Serviço</button>`
-                                }
-                            </div>
-                        `;
-                        contentArea.appendChild(card);
-
-                        if(currentTab === 'Proximos') {
-                            const concluirBtn = card.querySelector('.btn-concluir');
-                            concluirBtn.addEventListener('click', () => navigateTo('/avaliacao'));
-                        } else {
-                            const avaliarBtn = card.querySelector('.btn-avaliar');
-                            avaliarBtn.addEventListener('click', () => navigateTo('/avaliacao'));
-                        }
+        window.cancelarAgendamento = async function(agendamentoId) {
+            if (confirm('Tem certeza que deseja cancelar este agendamento? Esta ação não pode ser desfeita.')) {
+                try {
+                    const res = await fetch(`${API_BASE}/agendamentos/cancelar/${agendamentoId}`, {
+                        method: 'POST'
                     });
+                    if (res.status === 200) {
+                        alert('Agendamento cancelado com sucesso.');
+                        loadAgendamentos();
+                    } else {
+                        const data = await res.json();
+                        alert('Erro ao cancelar: ' + (data.error || 'Erro desconhecido.'));
+                    }
+                } catch (e) {
+                    alert('Erro de conexão ao tentar cancelar.');
+                }
+            }
+        };
+        
+        async function loadAgendamentos() {
+            try {
+                const res = await fetch(`${API_BASE}/agendamentos/${CURRENT_CLIENT_ID}`);
+                const data = await res.json();
+                console.log("Agendamentos JSON:", data);
+                
+                const containerProximos = document.getElementById('content-proximos');
+                const containerHistorico = document.getElementById('content-historico');
+                if (!containerProximos || !containerHistorico) return;
+                
+                containerProximos.innerHTML = '';
+                containerHistorico.innerHTML = '';
+                
+                const hoje = new Date();
+                let hasProximos = false;
+                let hasHistorico = false;
+                
+                data.forEach(agendamento => {
+                    const dataAgendamento = new Date(agendamento.data_hora);
+                    const dataFormatada = dataAgendamento.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+                    const horaFormatada = dataAgendamento.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+                    const imgUrl = agendamento.contraparte_foto || '/static/img/roberto.png';
+                    
+                    const statusAge = agendamento.status || 'Pendente';
+                    const isCancelable = statusAge === 'Pendente' || statusAge === 'Confirmado';
+                    const cancelarBtn = isCancelable ? `
+                        <div class="mt-1 border-t border-outline-variant/30 pt-3">
+                            <button onclick="cancelarAgendamento(${agendamento.id})" class="w-full text-center text-red-500 border border-red-500 hover:bg-red-50 font-label-lg font-bold py-2 rounded-lg transition-colors">
+                                Cancelar Agendamento
+                            </button>
+                        </div>
+                    ` : '';
+                    
+                    const cardHtml = `
+                        <div class="bg-surface-container-lowest p-md rounded-xl shadow-sm border border-outline-variant/30 flex flex-col gap-3">
+                            <div class="flex items-center gap-3">
+                                <img src="${imgUrl}" class="w-12 h-12 rounded-full object-cover">
+                                <div>
+                                    <h3 class="font-title-lg text-title-lg text-on-surface">${agendamento.contraparte_nome || 'Usuário'}</h3>
+                                    <p class="font-body-md text-body-md text-on-surface-variant">${agendamento.servico_descricao || 'Serviço'}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between border-t border-outline-variant/30 pt-2 mt-1">
+                                <div class="flex items-center gap-2 text-on-surface-variant">
+                                    <span class="material-symbols-outlined text-sm">calendar_today</span>
+                                    <span class="font-label-lg">${dataFormatada} às ${horaFormatada}</span>
+                                </div>
+                                <span class="px-2 py-1 bg-primary-container text-on-primary-container rounded-md font-label-sm uppercase">${statusAge}</span>
+                            </div>
+                            ${cancelarBtn}
+                        </div>
+                    `;
+                    
+                    const statusAge = agendamento.status || 'Pendente';
+                    if (statusAge === 'Pendente' || statusAge === 'Confirmado') {
+                        containerProximos.innerHTML += cardHtml;
+                        hasProximos = true;
+                    } else if (statusAge === 'Concluído' || statusAge === 'Cancelado') {
+                        containerHistorico.innerHTML += cardHtml;
+                        hasHistorico = true;
+                    }
                 });
+                
+                const emptyStateHtml = `
+                    <div class="flex flex-col items-center justify-center p-8 text-center bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 mt-4">
+                        <span class="material-symbols-outlined text-4xl text-on-surface-variant mb-2" style="font-variation-settings: 'FILL' 0;">event_busy</span>
+                        <h3 class="font-title-lg text-on-surface mb-1">Nenhum agendamento</h3>
+                        <p class="text-body-md text-on-surface-variant">Você ainda não tem agendamentos nesta aba.</p>
+                    </div>
+                `;
+                
+                if (!hasProximos) containerProximos.innerHTML = emptyStateHtml;
+                if (!hasHistorico) containerHistorico.innerHTML = emptyStateHtml;
+                
+            } catch (error) {
+                console.error("Erro ao carregar agendamentos:", error);
+            }
         }
-
-        if(tabs.length === 2) {
-            tabs[0].addEventListener('click', () => {
-                tabs[0].classList.add('text-primary', 'border-primary');
-                tabs[0].classList.remove('text-on-surface-variant', 'border-transparent');
-                tabs[1].classList.remove('text-primary', 'border-primary');
-                tabs[1].classList.add('text-on-surface-variant', 'border-transparent');
-                currentTab = 'Proximos';
-                renderAgendamentos();
-            });
-            tabs[1].addEventListener('click', () => {
-                tabs[1].classList.add('text-primary', 'border-primary');
-                tabs[1].classList.remove('text-on-surface-variant', 'border-transparent');
-                tabs[0].classList.remove('text-primary', 'border-primary');
-                tabs[0].classList.add('text-on-surface-variant', 'border-transparent');
-                currentTab = 'Historico';
-                renderAgendamentos();
-            });
-        }
-
-        renderAgendamentos();
+        
+        loadAgendamentos();
     }
 
     // --- AVALIACAO ---

@@ -54,10 +54,8 @@
 {% include 'components/sidebar.html' %}
 
 <header class="flex justify-between items-center px-4 h-16 w-full z-40 shrink-0 bg-surface border-b border-surface-variant">
-    <button onclick="window.toggleSidebar(false)" class="text-on-surface hover:bg-surface-variant p-2 rounded-full active:scale-95 transition-transform duration-200" aria-label="Menu">
-        <span class="material-symbols-outlined">menu</span>
-    </button>
-    <span class="font-headline-md font-bold text-lg">Programação de Serviços</span>
+    <div class="w-10"></div>
+    <span class="font-headline-md font-bold text-lg text-center flex-1">Programação de Serviços</span>
     <div class="w-10"></div>
 </header>
 
@@ -71,93 +69,12 @@
     <div class="flex-1 overflow-y-auto overscroll-y-contain hide-scrollbar pb-24 pt-4 px-4 relative">
         <!-- Lista de Próximos -->
         <div id="lista-proximos" class="flex flex-col gap-4">
-            <!-- Mock Card 1 -->
-            <div class="bg-white rounded-2xl p-5 border border-outline-variant/30 shadow-sm flex flex-col gap-3">
-                <div class="flex justify-between items-start">
-                    <div class="flex items-center gap-3">
-                        <div class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center font-bold text-lg text-on-surface">M</div>
-                        <div>
-                            <h3 class="font-bold text-on-surface leading-tight">Marcos Silva</h3>
-                            <p class="text-xs text-on-surface-variant mt-0.5">Reparo Hidráulico</p>
-                        </div>
-                    </div>
-                    <span class="bg-primary/20 text-on-surface font-bold text-xs px-2 py-1 rounded">R$ 150</span>
-                </div>
-                
-                <div class="flex flex-col gap-1.5 mt-2 bg-surface-container-low p-3 rounded-xl border border-outline-variant/20">
-                    <div class="flex items-center gap-2 text-sm text-on-surface">
-                        <span class="material-symbols-outlined text-[18px] text-primary">calendar_today</span>
-                        <span>Amanhã, 14:00</span>
-                    </div>
-                    <div class="flex items-center gap-2 text-sm text-on-surface">
-                        <span class="material-symbols-outlined text-[18px] text-primary">location_on</span>
-                        <span class="line-clamp-1">Rua das Flores, 123 - Centro</span>
-                    </div>
-                </div>
-
-                <div class="flex gap-2 mt-2">
-                    <button class="flex-1 bg-surface-variant hover:bg-surface-container-high text-on-surface font-bold py-2.5 rounded-xl transition-colors active:scale-95 flex justify-center items-center gap-2">
-                        <span class="material-symbols-outlined text-[18px]">close</span> Cancelar
-                    </button>
-                    <button class="flex-1 bg-primary text-on-primary font-bold py-2.5 rounded-xl transition-colors active:scale-95 shadow-sm flex justify-center items-center gap-2">
-                        <span class="material-symbols-outlined text-[18px]">check</span> Concluir
-                    </button>
-                </div>
-            </div>
-            
-            <!-- Mock Card 2 -->
-            <div class="bg-white rounded-2xl p-5 border border-outline-variant/30 shadow-sm flex flex-col gap-3">
-                <div class="flex justify-between items-start">
-                    <div class="flex items-center gap-3">
-                        <div class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center font-bold text-lg text-on-surface">A</div>
-                        <div>
-                            <h3 class="font-bold text-on-surface leading-tight">Ana Beatriz</h3>
-                            <p class="text-xs text-on-surface-variant mt-0.5">Instalação de Chuveiro</p>
-                        </div>
-                    </div>
-                    <span class="bg-primary/20 text-on-surface font-bold text-xs px-2 py-1 rounded">R$ 80</span>
-                </div>
-                
-                <div class="flex flex-col gap-1.5 mt-2 bg-surface-container-low p-3 rounded-xl border border-outline-variant/20">
-                    <div class="flex items-center gap-2 text-sm text-on-surface">
-                        <span class="material-symbols-outlined text-[18px] text-primary">calendar_today</span>
-                        <span>15 de Julho, 09:00</span>
-                    </div>
-                    <div class="flex items-center gap-2 text-sm text-on-surface">
-                        <span class="material-symbols-outlined text-[18px] text-primary">location_on</span>
-                        <span class="line-clamp-1">Av. Paulista, 1000 - Bela Vista</span>
-                    </div>
-                </div>
-
-                <div class="flex gap-2 mt-2">
-                    <button class="flex-1 bg-surface-variant hover:bg-surface-container-high text-on-surface font-bold py-2.5 rounded-xl transition-colors active:scale-95 flex justify-center items-center gap-2">
-                        <span class="material-symbols-outlined text-[18px]">close</span> Cancelar
-                    </button>
-                    <button class="flex-1 bg-primary text-on-primary font-bold py-2.5 rounded-xl transition-colors active:scale-95 shadow-sm flex justify-center items-center gap-2">
-                        <span class="material-symbols-outlined text-[18px]">check</span> Concluir
-                    </button>
-                </div>
-            </div>
+            <!-- Renderizado via JS -->
         </div>
 
         <!-- Lista Histórico (Hidden initially) -->
         <div id="lista-historico" class="hidden flex flex-col gap-4">
-             <div class="bg-white/60 rounded-2xl p-5 border border-outline-variant/30 flex flex-col gap-3 opacity-75">
-                <div class="flex justify-between items-start">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center font-bold text-on-surface">C</div>
-                        <div>
-                            <h3 class="font-bold text-on-surface leading-tight">Carlos Dias</h3>
-                            <p class="text-xs text-on-surface-variant mt-0.5">Desentupimento</p>
-                        </div>
-                    </div>
-                    <span class="text-on-surface font-bold text-xs">R$ 200</span>
-                </div>
-                <div class="flex items-center justify-between mt-2 pt-2 border-t border-outline-variant/20">
-                     <span class="text-xs text-on-surface-variant">Ontem</span>
-                     <span class="text-xs font-bold text-green-700 flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">done_all</span> Concluído</span>
-                </div>
-            </div>
+            <!-- Renderizado via JS -->
         </div>
     </div>
 </main>

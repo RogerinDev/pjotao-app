@@ -2,6 +2,25 @@
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
 <title>Pjotão - Home</title>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+<!-- Hotjar Tracking Code -->
+<script>
+    (function(h,o,t,j,a,r){
+        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+        h._hjSettings={hjid:1234567,hjsv:6};
+        a=o.getElementsByTagName('head')[0];
+        r=o.createElement('script');r.async=1;
+        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+        a.appendChild(r);
+    })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+</script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Work+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
@@ -124,7 +143,7 @@
             <p class="text-on-surface-variant text-body-md mt-1">Do que você precisa hoje?</p>
         </div>
     </div>
-    <button id="header-bell-icon" class="text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-95 p-2 rounded-full shrink-0 relative">
+    <button aria-label="Notificações e avisos do sistema" onclick="navigateTo('/notificacoes')" id="header-bell-icon" class="text-on-surface-variant hover:bg-surface-container-low transition-colors active:scale-95 p-2 rounded-full shrink-0 relative focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
         <span class="material-symbols-outlined text-[28px]">notifications</span>
     </button>
 </header>

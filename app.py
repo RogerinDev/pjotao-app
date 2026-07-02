@@ -40,6 +40,22 @@ def view_cadastro():
 def view_chat(contato_id):
     return render_template('chat.html')
 
+@app.route('/agendamento/<int:prestador_id>')
+def view_agendamento(prestador_id):
+    return render_template('agendamento.html')
+
+@app.route('/configuracoes')
+def configuracoes():
+    return render_template('configuracoes.html')
+
+@app.route('/ajuda')
+def ajuda():
+    return render_template('ajuda.html')
+
+@app.route('/notificacoes')
+def notificacoes():
+    return render_template('notificacoes.html')
+
 @app.route('/<page>')
 def serve_page(page):
     # This renders exactly as before but through Flask
@@ -159,30 +175,94 @@ def criar_agendamento():
     data = request.json
     cliente_id = data.get('cliente_id')
     prestador_id = data.get('prestador_id')
-    data_servico = data.get('data')
-    horario = data.get('horario')
-    status = data.get('status', 'Confirmado')
+    servico_descricao = data.get('servico_descricao')
+    data_hora = data.get('data_hora')
     
+    if not cliente_id or not prestador_id:
+        return jsonify({'error': 'ID do cliente e prestador são obrigatórios'}), 400
+        
     db = get_db()
     cur = db.cursor()
-    cur.execute(
-        "INSERT INTO Agendamentos (cliente_id, prestador_id, data, horario, status) VALUES (?, ?, ?, ?, ?)",
-        (cliente_id, prestador_id, data_servico, horario, status)
-    )
-    db.commit()
-    return jsonify({'id': cur.lastrowid, 'status': 'success'})
+    
+    # Validar prestador e pegar usuario_id para a notificação
+    cur.execute("SELECT id, usuario_id FROM Prestadores WHERE id = ?", (prestador_id,))
+    p_row = cur.fetchone()
+    if not p_row:
+        return jsonify({'error': 'Prestador inválido'}), 400
+        
+    try:
+        cur.execute(
+            "INSERT INTO Agendamentos (cliente_id, prestador_id, servico_descricao, data_hora) VALUES (?, ?, ?, ?)",
+            (cliente_id, prestador_id, servico_descricao, data_hora)
+        )
+        agendamento_id = cur.lastrowid
+        
+        # Gerar Notificação para o Prestador
+        usuario_prestador_id = p_row['usuario_id']
+        cur.execute(
+            "INSERT INTO Notificacoes (usuario_id, titulo, mensagem, tipo) VALUES (?, ?, ?, ?)",
+            (usuario_prestador_id, "Novo agendamento solicitado!", f"Novo serviço: {servico_descricao}", "agendamento")
+        )
+            
+        db.commit()
+        return jsonify({'id': agendamento_id, 'status': 'success'}), 201
+    except Exception as e:
+        db.rollback()
+        return jsonify({'error': str(e)}), 500
 
-@app.route('/api/agendamentos/<int:cliente_id>', methods=['GET'])
-def get_agendamentos(cliente_id):
+@app.route('/api/agendamentos/cancelar/<int:agendamento_id>', methods=['POST'])
+def cancelar_agendamento(agendamento_id):
+    db = get_db()
+    cur = db.cursor()
+    try:
+        cur.execute("UPDATE Agendamentos SET status = 'Cancelado' WHERE id = ?", (agendamento_id,))
+        if cur.rowcount == 0:
+            return jsonify({'error': 'Agendamento não encontrado'}), 404
+        db.commit()
+        return jsonify({'status': 'success', 'message': 'Agendamento cancelado'}), 200
+    except Exception as e:
+        db.rollback()
+        return jsonify({'error': str(e)}), 500
+
+@app.route('/api/agendamentos/<int:user_id>', methods=['GET'])
+def get_agendamentos(user_id):
     cur = get_db().cursor()
-    query = """
-        SELECT a.id, a.data, a.horario, a.status, u.nome as prestador, p.categoria as servico
-        FROM Agendamentos a
-        JOIN Prestadores p ON a.prestador_id = p.id
-        JOIN Usuarios u ON p.usuario_id = u.id
-        WHERE a.cliente_id = ?
-    """
-    cur.execute(query, (cliente_id,))
+    
+    # First find user type
+    cur.execute("SELECT tipo FROM Usuarios WHERE id = ?", (user_id,))
+    user_row = cur.fetchone()
+    if not user_row:
+        return jsonify({'error': 'Usuário não encontrado'}), 404
+        
+    tipo = user_row['tipo']
+    
+    if tipo == 'cliente':
+        query = """
+            SELECT a.id, a.data_hora, a.status, a.servico_descricao, u.nome as contraparte_nome, u.foto_url as contraparte_foto
+            FROM Agendamentos a
+            JOIN Prestadores p ON a.prestador_id = p.id
+            JOIN Usuarios u ON p.usuario_id = u.id
+            WHERE a.cliente_id = ?
+            ORDER BY a.data_hora DESC
+        """
+        cur.execute(query, (user_id,))
+    else:
+        # It's a prestador
+        cur.execute("SELECT id FROM Prestadores WHERE usuario_id = ?", (user_id,))
+        p_row = cur.fetchone()
+        if not p_row:
+             return jsonify({'error': 'Prestador não encontrado'}), 404
+        prestador_id = p_row['id']
+        
+        query = """
+            SELECT a.id, a.data_hora, a.status, a.servico_descricao, u.nome as contraparte_nome, u.foto_url as contraparte_foto
+            FROM Agendamentos a
+            JOIN Usuarios u ON a.cliente_id = u.id
+            WHERE a.prestador_id = ?
+            ORDER BY a.data_hora DESC
+        """
+        cur.execute(query, (prestador_id,))
+        
     rows = cur.fetchall()
     return jsonify([dict(r) for r in rows])
 
@@ -302,21 +382,55 @@ def send_mensagem():
     return jsonify(dict(row)), 201
 
 @app.route('/api/notificacoes', methods=['GET'])
-def get_notificacoes():
+def get_notificacoes_count():
     usuario_id = request.args.get('usuario_id')
     if not usuario_id:
         return jsonify({'unread_total': 0})
     usuario_id = int(usuario_id)
         
     cur = get_db().cursor()
+    # Contabiliza mensagens nao lidas + notificacoes nao lidas
     cur.execute("""
-        SELECT COUNT(*) as unread_total 
+        SELECT COUNT(*) as msg_unread 
         FROM Mensagens 
         WHERE destinatario_id = ? AND lida = 0
     """, (usuario_id,))
+    msg_unread = cur.fetchone()['msg_unread']
     
-    row = cur.fetchone()
-    return jsonify({'unread_total': row['unread_total']})
+    cur.execute("""
+        SELECT COUNT(*) as notif_unread 
+        FROM Notificacoes 
+        WHERE usuario_id = ? AND lida = 0
+    """, (usuario_id,))
+    notif_unread = cur.fetchone()['notif_unread']
+    
+    return jsonify({'unread_total': msg_unread + notif_unread})
+
+@app.route('/api/notificacoes/historico/<int:user_id>', methods=['GET'])
+def get_notificacoes_historico(user_id):
+    cur = get_db().cursor()
+    cur.execute("""
+        SELECT id, titulo, mensagem, tipo, lida, data_criacao 
+        FROM Notificacoes 
+        WHERE usuario_id = ? 
+        ORDER BY data_criacao DESC
+    """, (user_id,))
+    rows = cur.fetchall()
+    return jsonify([dict(r) for r in rows])
+
+@app.route('/api/notificacoes/ler_todas', methods=['POST'])
+def ler_todas_notificacoes():
+    data = request.json
+    usuario_id = data.get('usuario_id')
+    if not usuario_id:
+        return jsonify({'error': 'usuario_id is required'}), 400
+        
+    db = get_db()
+    cur = db.cursor()
+    cur.execute("UPDATE Notificacoes SET lida = 1 WHERE usuario_id = ?", (usuario_id,))
+    db.commit()
+    
+    return jsonify({'success': True}), 200
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)

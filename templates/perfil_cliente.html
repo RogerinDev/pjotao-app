@@ -50,45 +50,81 @@
     <div class="w-10"></div>
 </header>
 
-<main class="flex-1 overflow-y-auto px-6 py-8 flex flex-col items-center">
+<main class="flex-1 overflow-y-auto px-6 pt-8 pb-24 flex flex-col items-center">
     
-    <div class="relative mb-6">
-        <div id="perfil-avatar" class="w-28 h-28 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-4xl shadow-md border-4 border-surface">
+    <div class="relative mb-4">
+        <div id="perfil-avatar" class="w-24 h-24 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-4xl shadow-md border-4 border-surface">
             C
         </div>
     </div>
     
-    <h2 id="perfil-nome" class="font-headline-md text-2xl font-bold mb-1">Carregando...</h2>
-    <p id="perfil-email" class="text-on-surface-variant mb-8">...</p>
+    <h2 id="perfil-nome" class="font-headline-md text-2xl font-bold">Carregando...</h2>
+    <p id="perfil-email" class="text-on-surface-variant mb-1">...</p>
+    <div class="flex items-center justify-center mb-2">
+        <span class="text-sm font-bold text-on-surface bg-surface-variant px-3 py-1 rounded-full shadow-sm">⭐ 5.0</span>
+    </div>
     
-    <div class="w-full bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-surface-variant mb-6">
-        <ul class="flex flex-col gap-2">
+    <!-- Grid de Estatísticas -->
+    <div class="w-full grid grid-cols-2 gap-4 my-6 px-2">
+        <div class="bg-surface-variant/50 rounded-2xl p-4 flex flex-col items-center justify-center border border-surface-variant shadow-sm">
+            <span class="font-bold text-xl text-on-surface">12</span>
+            <span class="text-xs text-on-surface-variant text-center">Serviços Solicitados</span>
+        </div>
+        <div class="bg-surface-variant/50 rounded-2xl p-4 flex flex-col items-center justify-center border border-surface-variant shadow-sm">
+            <span class="font-bold text-xl text-on-surface">2023</span>
+            <span class="text-xs text-on-surface-variant text-center">Membro desde</span>
+        </div>
+    </div>
+    
+    <!-- Menu de Ações -->
+    <div class="w-full bg-surface-container-lowest rounded-2xl p-2 shadow-sm border border-surface-variant mb-6">
+        <ul class="flex flex-col gap-1">
             <li>
                 <button onclick="navigateTo('/meus_agendamentos')" class="w-full text-left p-3 hover:bg-surface-variant rounded-xl font-semibold flex items-center justify-between active:scale-95 transition-all duration-200">
                     <div class="flex items-center gap-3">
-                        <span class="material-symbols-outlined text-primary">calendar_month</span> 
+                        <span class="material-symbols-outlined text-on-surface-variant">calendar_month</span> 
                         Meus Agendamentos
                     </div>
-                    <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                    <span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
                 </button>
             </li>
             <li>
                 <button class="w-full text-left p-3 hover:bg-surface-variant rounded-xl font-semibold flex items-center justify-between active:scale-95 transition-all duration-200">
                     <div class="flex items-center gap-3">
-                        <span class="material-symbols-outlined text-primary">settings</span> 
+                        <span class="material-symbols-outlined text-on-surface-variant">location_on</span> 
+                        Endereços Salvos
+                    </div>
+                    <span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
+                </button>
+            </li>
+            <li>
+                <button class="w-full text-left p-3 hover:bg-surface-variant rounded-xl font-semibold flex items-center justify-between active:scale-95 transition-all duration-200">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-on-surface-variant">credit_card</span> 
+                        Formas de Pagamento
+                    </div>
+                    <span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
+                </button>
+            </li>
+            <li>
+                <button onclick="navigateTo('/configuracoes')" class="w-full text-left p-3 hover:bg-surface-variant rounded-xl font-semibold flex items-center justify-between active:scale-95 transition-all duration-200">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-on-surface-variant">settings</span> 
                         Configurações da Conta
                     </div>
-                    <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                    <span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
                 </button>
             </li>
         </ul>
     </div>
 
     <!-- BOTÃO GRANDE DE LOGOUT -->
-    <button id="btn-logout-perfil" class="w-full mt-auto bg-error-container text-error font-bold py-4 rounded-xl shadow-sm active:scale-95 transition-all duration-200 flex items-center justify-center gap-2 border border-error/20">
-        <span class="material-symbols-outlined">logout</span>
-        SAIR DA CONTA
-    </button>
+    <div class="w-full mt-auto mb-4 px-2">
+        <button id="btn-logout-perfil" class="w-full bg-transparent border border-red-500 text-red-500 hover:bg-red-50 font-bold py-4 rounded-xl shadow-sm active:scale-95 transition-all duration-200 flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined">logout</span>
+            Sair da Conta
+        </button>
+    </div>
     
 </main>
 

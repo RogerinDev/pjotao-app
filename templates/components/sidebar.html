@@ -10,17 +10,20 @@
             <div>
                 <h3 id="sidebar-nome" class="font-title-lg font-bold text-on-surface leading-tight">Visitante</h3>
                 <div class="flex items-center">
-                    <p id="sidebar-tipo" class="text-sm text-on-surface-variant">Deslogado</p>
-                    <span id="sidebar-avaliacao" class="hidden text-sm font-bold text-on-surface ml-2">⭐ <span id="sidebar-avaliacao-val">4.9</span></span>
+                    <span id="sidebar-avaliacao" class="text-sm font-bold text-on-surface">⭐ <span id="sidebar-avaliacao-val">5.0</span></span>
                 </div>
             </div>
         </div>
     </header>
-    <main class="flex-1 overflow-y-auto p-4">
-        <ul class="flex flex-col gap-2">
+    <main class="flex-1 overflow-y-auto p-4 flex flex-col">
+        <ul class="flex flex-col gap-2 mb-auto">
             <li><button class="w-full text-left p-3 hover:bg-surface-variant rounded-xl font-semibold flex items-center gap-3 sidebar-link transition-colors active:scale-95" data-route="/home"><span class="material-symbols-outlined">home</span> Início</button></li>
             <li><button id="sidebar-agenda-btn" class="w-full text-left p-3 hover:bg-surface-variant rounded-xl font-semibold flex items-center gap-3 sidebar-link transition-colors active:scale-95" data-route="/meus_agendamentos"><span class="material-symbols-outlined">calendar_today</span> <span id="sidebar-agenda-text">Meus Agendamentos</span></button></li>
             <li><button id="sidebar-messages-btn" class="w-full text-left p-3 hover:bg-surface-variant rounded-xl font-semibold flex items-center gap-3 sidebar-link transition-colors active:scale-95" data-route="/mensagens"><span class="material-symbols-outlined">chat</span> Mensagens</button></li>
+        </ul>
+        <ul class="flex flex-col gap-2 mt-auto pt-4">
+            <li><button class="w-full text-left p-3 hover:bg-surface-variant rounded-xl font-semibold flex items-center gap-3 sidebar-link transition-colors active:scale-95" data-route="/configuracoes"><span class="material-symbols-outlined">settings</span> Configurações</button></li>
+            <li><button class="w-full text-left p-3 hover:bg-surface-variant rounded-xl font-semibold flex items-center gap-3 sidebar-link transition-colors active:scale-95" data-route="/ajuda"><span class="material-symbols-outlined">help</span> Ajuda</button></li>
         </ul>
     </main>
     

@@ -2,6 +2,26 @@
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <title>Meus Agendamentos - Pjotão</title>
+<title>Pjotão - Meus Agendamentos</title>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+<!-- Hotjar Tracking Code -->
+<script>
+    (function(h,o,t,j,a,r){
+        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+        h._hjSettings={hjid:1234567,hjsv:6};
+        a=o.getElementsByTagName('head')[0];
+        r=o.createElement('script');r.async=1;
+        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+        a.appendChild(r);
+    })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+</script>
 <!-- Material Symbols -->
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <!-- Google Fonts: Plus Jakarta Sans & Work Sans -->
@@ -206,104 +226,11 @@
 </div>
 <!-- Tab Content: Próximos -->
 <div class="space-y-md" id="content-proximos">
-<!-- Agendamento Card 1: Roberto (Electrician) -->
-<div class="bg-surface-container-lowest rounded-[16px] ambient-shadow-lvl1 overflow-hidden flex flex-col">
-<div class="p-md flex items-start gap-sm relative">
-<img alt="Foto do prestador Roberto" class="w-16 h-16 rounded-[16px] object-cover" data-alt="A portrait photo of Roberto, a professional electrician in his mid-40s with a friendly smile, wearing a neat navy blue work shirt with a small company logo. He is standing in a brightly lit modern kitchen setting. The image should have a professional, approachable, and dependable aesthetic, matching a modern service app's high-quality profile picture standard with a shallow depth of field." src="/static/img/roberto.png">
-<div class="flex-1">
-<div class="flex justify-between items-start">
-<div>
-<h3 class="font-title-lg text-title-lg text-on-surface">Roberto Silva</h3>
-<span class="inline-block bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm px-2 py-1 rounded-full mt-xs">Eletricista</span>
-</div>
-<!-- Status Indicator -->
-<div class="flex items-center gap-1 text-primary">
-<span class="w-2 h-2 rounded-full bg-green-500"></span>
-<span class="font-label-sm text-label-sm">Confirmado</span>
-</div>
-</div>
-<div class="flex items-center gap-md mt-sm text-secondary">
-<div class="flex items-center gap-xs">
-<span class="material-symbols-outlined text-[18px]">calendar_today</span>
-<span class="font-body-md text-body-md">24 Out</span>
-</div>
-<div class="flex items-center gap-xs">
-<span class="material-symbols-outlined text-[18px]">schedule</span>
-<span class="font-body-md text-body-md">14:00</span>
-</div>
-</div>
-</div>
-</div>
-<!-- Card Actions -->
-<div class="bg-surface-container-low px-md py-sm flex gap-sm border-t border-surface-variant">
-<button class="flex-1 border border-outline font-label-lg text-label-lg text-on-surface py-2 rounded-lg hover:bg-surface-variant transition-colors font-bold">
-                        Chat
-                    </button>
-<button class="flex-1 bg-primary-container text-on-primary-container font-label-lg text-label-lg py-2 rounded-md hover:bg-primary-fixed-dim transition-colors font-bold">Detalhes</button>
-</div>
-</div>
-<!-- Agendamento Card 2: Plumber -->
-<div class="bg-surface-container-lowest rounded-[16px] ambient-shadow-lvl1 overflow-hidden flex flex-col">
-<div class="p-md flex items-start gap-sm relative">
-<img alt="Foto do prestador" class="w-16 h-16 rounded-[16px] object-cover" data-alt="A portrait photo of a professional female plumber in her 30s, looking reliable and confident, wearing a clean grey uniform. The background is softly blurred showing a clean, modern bathroom interior. Professional lighting, vibrant yet natural color palette, high resolution suitable for a modern service marketplace app profile picture." src="/static/img/wanderson.png">
-<div class="flex-1">
-<div class="flex justify-between items-start">
-<div>
-<h3 class="font-title-lg text-title-lg text-on-surface">Mariana Costa</h3>
-<span class="inline-block bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm px-2 py-1 rounded-full mt-xs">Encanadora</span>
-</div>
-<div class="flex items-center gap-1 text-primary">
-<span class="w-2 h-2 rounded-full bg-yellow-400"></span>
-<span class="font-label-sm text-label-sm">Pendente</span>
-</div>
-</div>
-<div class="flex items-center gap-md mt-sm text-secondary">
-<div class="flex items-center gap-xs">
-<span class="material-symbols-outlined text-[18px]">calendar_today</span>
-<span class="font-body-md text-body-md">28 Out</span>
-</div>
-<div class="flex items-center gap-xs">
-<span class="material-symbols-outlined text-[18px]">schedule</span>
-<span class="font-body-md text-body-md">09:30</span>
-</div>
-</div>
-</div>
-</div>
-<div class="bg-surface-container-low px-md py-sm flex gap-sm border-t border-surface-variant">
-<button class="flex-1 border border-outline font-label-lg text-label-lg text-on-surface py-2 rounded-lg hover:bg-surface-variant transition-colors font-bold">
-                        Chat
-                    </button>
-<button class="flex-1 bg-primary-container text-on-primary-container font-label-lg text-label-lg py-2 rounded-md hover:bg-primary-fixed-dim transition-colors font-bold">Detalhes</button>
-</div>
-</div>
+    <!-- Renderizado via JS -->
 </div>
 <!-- Tab Content: Histórico (Hidden by default) -->
 <div class="space-y-md hidden" id="content-historico">
-<!-- Histórico Card 1 -->
-<div class="bg-surface-container-lowest rounded-[16px] ambient-shadow-lvl1 overflow-hidden flex flex-col opacity-80">
-<div class="p-md flex items-start gap-sm relative">
-<img alt="Foto do prestador" class="w-16 h-16 rounded-[16px] object-cover grayscale-[20%]" data-alt="A photo of a professional painter, a man in his late 20s, wearing clean white overalls with slight paint specks. He looks satisfied and trustworthy. Background is a freshly painted modern living room wall. High quality, friendly corporate aesthetic." src="/static/img/marcos.jpeg">
-<div class="flex-1">
-<div class="flex justify-between items-start">
-<div>
-<h3 class="font-title-lg text-title-lg text-on-surface">Carlos Eduardo</h3>
-<span class="inline-block bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm px-2 py-1 rounded-full mt-xs">Pintor</span>
-</div>
-<span class="font-label-sm text-label-sm text-secondary">Concluído</span>
-</div>
-<div class="flex items-center gap-md mt-sm text-secondary">
-<div class="flex items-center gap-xs">
-<span class="material-symbols-outlined text-[18px]">calendar_today</span>
-<span class="font-body-md text-body-md">15 Out</span>
-</div>
-</div>
-</div>
-</div>
-<div class="bg-surface-container-low px-md py-sm flex border-t border-surface-variant">
-<button class="w-full bg-primary-container text-on-primary-container font-label-lg text-label-lg py-2 rounded-lg hover:bg-primary-fixed-dim transition-colors font-bold flex items-center justify-center gap-2">
-<span class="material-symbols-outlined text-[18px]">star</span> Avaliar Serviço
-                    </button>
-</div>
+    <!-- Renderizado via JS -->
 </div>
         </div>
     </div>

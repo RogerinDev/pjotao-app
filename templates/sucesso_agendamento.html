@@ -172,19 +172,13 @@
 <body class="bg-background text-on-background font-body-md antialiased h-[100dvh] w-full max-w-md mx-auto shadow-2xl overflow-hidden flex flex-col relative">
 {% include 'components/sidebar.html' %}
 <!-- TopAppBar -->
-<header class="bg-surface text-primary font-headline-md text-headline-md docked full-width top-0 bg-surface flex items-center justify-between px-margin-mobile w-full h-16 shadow-none">
-<button class="hover:bg-surface-container-high scale-95 duration-150 p-2 rounded-full text-on-surface-variant flex items-center justify-center">
-<span class="material-symbols-outlined" data-icon="menu">menu</span>
-</button>
+<header class="bg-surface text-primary font-headline-md text-headline-md docked full-width top-0 bg-surface flex items-center justify-center px-margin-mobile w-full h-16 shadow-none">
 <div class="flex items-center gap-sm">
     <div class="w-12 h-12 flex-shrink-0"><img src="/static/img/logo.png" alt="Pjotão Logo" class="w-full h-full object-cover"></div>
     <div class="font-headline-lg-mobile text-headline-lg-mobile font-bold md:text-headline-md flex">
         <span style="color: #ffc107;" class="">Pj</span><span style="color: #000000;" class="">otão</span>
     </div>
 </div>
-<button class="hover:bg-surface-container-high scale-95 duration-150 p-2 rounded-full text-on-surface-variant flex items-center justify-center">
-<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
-</button>
 </header>
 <!-- Main Content Canvas -->
 <main class="flex-1 flex flex-col items-center justify-center px-margin-mobile py-xl max-w-[1200px] mx-auto w-full md:px-margin-desktop mt-16 mb-20 md:mb-0">
@@ -198,8 +192,8 @@
 <h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg font-bold text-on-surface mb-sm">
                 Agendamento Realizado!
             </h1>
-<p class="font-body-lg text-body-lg text-secondary mb-xl">
-                Seu serviço com Roberto foi agendado com sucesso para o dia 10 de Outubro às 11:00.
+<p id="sucesso-msg-texto" class="font-body-lg text-body-lg text-secondary mb-xl">
+                Seu serviço foi agendado com sucesso.
             </p>
 <!-- Appointment Summary Card -->
 <div class="bg-surface-container-lowest rounded-[16px] shadow-sm p-md w-full mb-xl border border-surface-variant text-left">
@@ -209,8 +203,8 @@
 <img class="w-full h-full object-cover" data-alt="A professional headshot of a smiling electrician named Roberto, wearing a clean, modern gray work uniform. He is standing against a bright, softly lit white background that fits the Light Mode aesthetic of the Pjotão app. The lighting is high-key and professional, highlighting a dependable and energetic personality." src="/static/img/roberto.png">
 </div>
 <div>
-<div class="font-title-lg text-title-lg text-on-surface">Roberto</div>
-<div class="font-body-md text-body-md text-secondary">Eletricista</div>
+<div id="sucesso-prestador-nome" class="font-title-lg text-title-lg text-on-surface">Profissional</div>
+<div class="font-body-md text-body-md text-secondary">Prestador de Serviço</div>
 </div>
 </div>
 <div class="grid grid-cols-2 gap-sm">
@@ -218,26 +212,23 @@
 <div class="font-label-sm text-label-sm text-secondary uppercase tracking-wider mb-xs">Data</div>
 <div class="font-body-lg text-body-lg text-on-surface flex items-center">
 <span class="material-symbols-outlined mr-xs text-primary text-[18px]">calendar_today</span>
-                            10 de Out.
+                            <span id="sucesso-data">-</span>
                         </div>
 </div>
 <div>
 <div class="font-label-sm text-label-sm text-secondary uppercase tracking-wider mb-xs">Horário</div>
 <div class="font-body-lg text-body-lg text-on-surface flex items-center">
 <span class="material-symbols-outlined mr-xs text-primary text-[18px]">schedule</span>
-                            11:00
+                            <span id="sucesso-hora">-</span>
                         </div>
 </div>
 </div>
 </div>
 <!-- Action Buttons -->
 <div class="flex flex-col gap-sm w-full">
-<button class="w-full bg-primary-container text-on-primary-container font-label-lg text-label-lg font-bold py-sm px-lg rounded-[8px] hover:bg-inverse-primary transition-colors duration-200 flex items-center justify-center">
+<a href="/meus_agendamentos" class="block w-full text-center bg-primary-container text-on-primary-container font-label-lg text-label-lg font-bold py-3 px-lg rounded-[8px] hover:bg-inverse-primary transition-colors duration-200">
                     Ver Meus Agendamentos
-                </button>
-<button class="w-full bg-transparent border border-outline text-on-surface font-label-lg text-label-lg font-bold py-sm px-lg rounded-[8px] hover:bg-surface-variant transition-colors duration-200 flex items-center justify-center">
-                    Voltar para o Início
-                </button>
+                </a>
 </div>
 </div>
 </main>
@@ -262,4 +253,21 @@
 
 
 <script src="/static/js/app.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const agendamentoData = sessionStorage.getItem('ultimoAgendamento');
+        if (agendamentoData) {
+            try {
+                const dados = JSON.parse(agendamentoData);
+                const dataParts = dados.data.split('-');
+                const dataFormatada = `${dataParts[2]}/${dataParts[1]}/${dataParts[0]}`;
+                
+                document.getElementById('sucesso-msg-texto').innerHTML = `Seu serviço com <strong class="text-on-surface">${dados.prestador}</strong> foi agendado com sucesso para o dia <strong class="text-on-surface">${dataFormatada}</strong> às <strong class="text-on-surface">${dados.hora}</strong>.`;
+                document.getElementById('sucesso-prestador-nome').innerText = dados.prestador;
+                document.getElementById('sucesso-data').innerText = dataFormatada;
+                document.getElementById('sucesso-hora').innerText = dados.hora;
+            } catch(e) {}
+        }
+    });
+</script>
 </body></html>

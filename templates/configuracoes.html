@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="light">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+    <title>Pjotão - Configurações</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#FFC107",
+                      "on-primary-container": "#1A1A1A",
+                      "primary": "#FFC107",
+                      "on-primary": "#1A1A1A",
+                      "background": "#f9f9f9",
+                      "on-background": "#1a1c1c",
+                      "surface": "#f9f9f9",
+                      "on-surface": "#1a1c1c",
+                      "surface-variant": "#e2e2e2",
+                      "on-surface-variant": "#4f4632",
+                      "outline": "#827660",
+                      "outline-variant": "#d4c5ab",
+                      "error": "#ba1a1a",
+                      "error-container": "#ffdad6",
+                      "on-error-container": "#410002"
+              },
+              "fontFamily": {
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "body-md": ["Work Sans"],
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased h-[100dvh] w-full max-w-md mx-auto shadow-2xl overflow-hidden flex flex-col relative">
+
+{% include 'components/sidebar.html' %}
+
+<header class="flex justify-between items-center px-4 h-16 w-full z-40 shrink-0 bg-surface border-b border-surface-variant">
+    <button onclick="window.location.href='/home'" class="text-on-surface hover:bg-surface-variant p-2 rounded-full active:scale-95 transition-transform duration-200" aria-label="Voltar">
+        <span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span>
+    </button>
+    <span class="font-headline-md font-bold text-lg">Configurações</span>
+    <div class="w-10"></div>
+</header>
+
+<main class="flex-1 overflow-y-auto pb-24 pt-4 px-4 bg-white/50">
+    <div class="bg-white rounded-2xl shadow-sm border border-surface-variant overflow-hidden mb-6">
+        <div tabindex="0" class="flex items-center justify-between p-4 border-b border-surface-variant cursor-pointer hover:bg-surface-variant transition-colors active:bg-surface-variant focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+                    <span class="material-symbols-outlined">person</span>
+                </div>
+                <span class="font-bold text-on-surface">Editar Perfil</span>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+        </div>
+        
+        <div tabindex="0" class="flex items-center justify-between p-4 border-b border-surface-variant cursor-pointer hover:bg-surface-variant transition-colors active:bg-surface-variant focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+                    <span class="material-symbols-outlined">notifications</span>
+                </div>
+                <span class="font-bold text-on-surface">Notificações</span>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+        </div>
+        
+        <div tabindex="0" class="flex items-center justify-between p-4 cursor-pointer hover:bg-surface-variant transition-colors active:bg-surface-variant focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+                    <span class="material-symbols-outlined">lock</span>
+                </div>
+                <span class="font-bold text-on-surface">Privacidade</span>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+        </div>
+    </div>
+
+    <h3 class="font-headline-md font-bold text-lg mb-4">Acessibilidade</h3>
+    <div class="bg-white rounded-2xl shadow-sm border border-surface-variant overflow-hidden">
+        <!-- Tamanho da Fonte -->
+        <div class="p-4 border-b border-surface-variant">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+                    <span class="material-symbols-outlined">format_size</span>
+                </div>
+                <span class="font-bold text-on-surface">Tamanho do Texto</span>
+            </div>
+            <div class="flex gap-4 mt-2">
+                <button onclick="changeFontSize(-1)" class="flex-1 py-2 px-4 rounded-xl border border-surface-variant font-bold hover:bg-surface-variant active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" aria-label="Diminuir texto">A-</button>
+                <button onclick="changeFontSize(1)" class="flex-1 py-2 px-4 rounded-xl border border-surface-variant font-bold hover:bg-surface-variant active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" aria-label="Aumentar texto">A+</button>
+            </div>
+        </div>
+
+        <!-- Alto Contraste -->
+        <div class="p-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+                    <span class="material-symbols-outlined">contrast</span>
+                </div>
+                <div>
+                    <span class="font-bold text-on-surface block">Alto Contraste</span>
+                    <span class="text-xs text-on-surface-variant">Cores nítidas para melhor leitura</span>
+                </div>
+            </div>
+            <!-- Switch UI -->
+            <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="toggle-high-contrast" onchange="toggleHighContrast(this.checked)" class="sr-only peer" aria-label="Ativar Alto Contraste">
+                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary peer-focus:ring-offset-2 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+            </label>
+        </div>
+    </div>
+</main>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>

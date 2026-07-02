@@ -11,6 +11,7 @@ def init_db():
 
     # Drop tables if exist
     cursor.executescript('''
+    DROP TABLE IF EXISTS Notificacoes;
     DROP TABLE IF EXISTS Mensagens;
     DROP TABLE IF EXISTS Mensagens_Chat;
     DROP TABLE IF EXISTS Agendamentos;
@@ -51,11 +52,11 @@ def init_db():
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         cliente_id INTEGER NOT NULL,
         prestador_id INTEGER NOT NULL,
-        data TEXT NOT NULL,
-        horario TEXT NOT NULL,
-        status TEXT NOT NULL,
-        FOREIGN KEY (cliente_id) REFERENCES Usuarios(id),
-        FOREIGN KEY (prestador_id) REFERENCES Prestadores(id)
+        servico_descricao TEXT NOT NULL,
+        data_hora TEXT NOT NULL,
+        status TEXT DEFAULT 'Pendente',
+        FOREIGN KEY (cliente_id) REFERENCES Usuarios(id) ON DELETE CASCADE,
+        FOREIGN KEY (prestador_id) REFERENCES Prestadores(id) ON DELETE CASCADE
     );
 
     CREATE TABLE Mensagens (
@@ -67,6 +68,17 @@ def init_db():
         lida BOOLEAN DEFAULT 0,
         FOREIGN KEY (remetente_id) REFERENCES Usuarios(id) ON DELETE CASCADE,
         FOREIGN KEY (destinatario_id) REFERENCES Usuarios(id) ON DELETE CASCADE
+    );
+
+    CREATE TABLE Notificacoes (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        usuario_id INTEGER NOT NULL,
+        titulo TEXT NOT NULL,
+        mensagem TEXT NOT NULL,
+        tipo TEXT NOT NULL,
+        lida BOOLEAN DEFAULT 0,
+        data_criacao DATETIME DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (usuario_id) REFERENCES Usuarios(id) ON DELETE CASCADE
     );
     ''')
 
@@ -87,9 +99,9 @@ def init_db():
 
     cursor.executescript(f'''
     INSERT INTO Prestadores (usuario_id, categoria, descricao, avaliacao_media) VALUES 
-    ({p_map['Roberto Alves']}, 'eletricista', 'Especialista em instalações residenciais e comerciais de alta tensão.', 4.9),
-    ({p_map['Wanderson Silva']}, 'encanador', 'Desentupimentos, caça-vazamentos e reparos rápidos. Atendimento 24h.', 4.7),
-    ({p_map['Marcos Santos']}, 'encanador', 'Manutenção hidráulica geral. Troca de reparos e instalação de chuveiros.', 4.8),
+    ({p_map['Roberto Alves']}, 'marido de aluguel', 'Serviços gerais, marido de aluguel e especialista em montagem de móveis para sua casa.', 4.9),
+    ({p_map['Wanderson Silva']}, 'eletricista', 'Especialista em instalações elétricas, quadros de força, chuveiros e iluminação residencial.', 4.7),
+    ({p_map['Marcos Santos']}, 'encanador', 'Manutenção hidráulica geral. Troca de reparos e caça-vazamentos.', 4.8),
     ({p_map['Ricardo Lima']}, 'pintor', 'Pintura interna e externa, texturas, grafiato e aplicação de massa corrida.', 4.9);
     ''')
 
@@ -108,12 +120,12 @@ def init_db():
 
     cursor.executescript(f'''
     INSERT INTO Servicos_Prestador (prestador_id, nome_servico, preco_estimado) VALUES 
-    ({roberto_pid}, 'Troca de Fiação (por cômodo)', 150.00),
-    ({roberto_pid}, 'Instalação de Chuveiro', 80.00),
-    ({roberto_pid}, 'Instalação de Ventilador de Teto', 120.00),
-    ({wanderson_pid}, 'Caça Vazamentos', 200.00),
-    ({wanderson_pid}, 'Desentupimento de Pia', 100.00),
-    ({marcos_pid}, 'Troca de Sifão', 60.00),
+    ({roberto_pid}, 'Montagem de Guarda-roupa', 150.00),
+    ({roberto_pid}, 'Montagem de Estante/Rack', 80.00),
+    ({roberto_pid}, 'Instalação de Suporte de TV', 120.00),
+    ({wanderson_pid}, 'Instalação de Chuveiro Elétrico', 80.00),
+    ({wanderson_pid}, 'Troca de Fiação (por cômodo)', 150.00),
+    ({marcos_pid}, 'Desentupimento de Pia', 100.00),
     ({ricardo_pid}, 'Pintura Interna (m²)', 25.00);
     ''')
 
@@ -128,8 +140,17 @@ def init_db():
     ({roberto_usuario_id}, {camila_id}, 'Olá, Camila! Tudo ótimo. Faço sim, qual seria o tamanho do imóvel?', 0, datetime('now', '-1 hours'));
     ''')
     
-    # Insert a dummy appointment with Wanderson
-    cursor.execute(f"INSERT INTO Agendamentos (cliente_id, prestador_id, data, horario, status) VALUES ({camila_id}, 2, '12 Out', '09:00', 'Confirmado')")
+    # Insert a dummy appointment with Wanderson and Roberto
+    cursor.execute(f"INSERT INTO Agendamentos (cliente_id, prestador_id, servico_descricao, data_hora, status) VALUES ({camila_id}, {wanderson_pid}, 'Instalação de Chuveiro Elétrico', '2023-10-12T09:00:00', 'Confirmado')")
+    cursor.execute(f"INSERT INTO Agendamentos (cliente_id, prestador_id, servico_descricao, data_hora, status) VALUES ({camila_id}, {roberto_pid}, 'Montagem de Guarda-roupa', '2023-10-15T14:30:00', 'Pendente')")
+
+    # Insert dummy notifications for Camila
+    cursor.executescript(f'''
+    INSERT INTO Notificacoes (usuario_id, titulo, mensagem, tipo, lida, data_criacao) VALUES 
+    ({camila_id}, 'Agendamento Confirmado', 'O serviço Instalação de Chuveiro Elétrico foi confirmado por Wanderson Silva.', 'agendamento', 0, datetime('now', '-5 minutes')),
+    ({camila_id}, 'Nova Mensagem', 'Você recebeu uma nova mensagem de Roberto Alves.', 'mensagem', 0, datetime('now', '-1 hours')),
+    ({camila_id}, 'Bem-vindo ao Pjotão', 'Conclua seu perfil para ter uma melhor experiência no app.', 'sistema', 1, datetime('now', '-1 days'));
+    ''')
 
     conn.commit()
     conn.close()
