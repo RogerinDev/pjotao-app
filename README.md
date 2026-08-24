@@ -60,4 +60,4 @@ Siga o passo a passo abaixo para clonar e rodar o aplicativo na sua máquina:
    Abra `http://127.0.0.1:5000` ou acesse pelo IP local da sua rede caso queira testar em um dispositivo móvel.
 
 ---
-*Desenvolvido como projeto acadêmico para a disciplina de Engenharia de Software / Desenvolvimento Web - 5º período de Sistemas de Informação (CEFET-MG, Varginha).*
+*Desenvolvido como projeto acadêmico para a disciplina de Design de Interação - 4º período de Sistemas de Informação (CEFET-MG, Varginha).*
