@@ -1,6 +1,6 @@
 # 🚀 Pjotão - Marketplace de Serviços
 
-O **Pjotão** é uma aplicação web focada em conectar clientes que precisam de reparos ou serviços locais com profissionais qualificados. O sistema atua como um marketplace dinâmico, fornecendo ferramentas tanto para quem contrata quanto para quem trabalha.
+O **Pjotão** é um Projeto de Web App feito para a matéria de **Design de Interação** do 4º Período de Sistemas De Informação do CEFET-MG Campus Varginha, é uma aplicação web focada em conectar clientes que precisam de reparos ou serviços locais com profissionais qualificados. O sistema atua como um marketplace dinâmico, fornecendo ferramentas tanto para quem contrata quanto para quem trabalha.
 
 ## ✨ Funcionalidades Principais
 
